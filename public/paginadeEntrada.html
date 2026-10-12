@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu Projeto | Área inicial</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body class="app-body">
+    <header class="site-header">
+      <a class="brand" href="paginadeEntrada.html">
+        <span class="brand-mark">MP</span>
+        Meu Projeto
+      </a>
+      <nav>
+        <a class="active" href="paginadeEntrada.html">Início</a>
+        <a href="geralquiz.html">Quizzes</a>
+        <a href="top5.html">Minha lista</a>
+        <a href="dashboard.html">Painel</a>
+        <a
+          class="button button-small"
+          href="index.html"
+          onclick="sessionStorage.clear()"
+        >Sair</a>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section class="member-hero">
+        <span class="eyebrow">ÁREA DO USUÁRIO</span>
+        <h1>Olá, <span id="nomeUsuario">visitante</span>.</h1>
+        <p>
+          Este espaço reúne os recursos principais do projeto. Personalize os
+          cartões e seus destinos.
+        </p>
+        <a class="button" href="geralquiz.html">Acessar quizzes →</a>
+      </section>
+
+      <section class="feature-grid">
+        <article class="feature">
+          <span>01</span>
+          <h3>Questionários</h3>
+          <p>Pratique com os quizzes e acompanhe suas pontuações no painel.</p>
+          <a class="text-link" href="geralquiz.html">Ver quizzes →</a>
+        </article>
+        <article class="feature">
+          <span>02</span>
+          <h3>Lista personalizada</h3>
+          <p>
+            Uma área de exemplo para anotações, recomendações ou itens
+            escolhidos.
+          </p>
+          <a class="text-link" href="top5.html">Abrir minha lista →</a>
+        </article>
+        <article class="feature">
+          <span>03</span>
+          <h3>Painel</h3>
+          <p>Consulte seus melhores resultados e informações da conta.</p>
+          <a class="text-link" href="dashboard.html">Ver painel →</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="paginadeEntrada.html">
+        <span class="brand-mark">MP</span>
+        Meu Projeto
+      </a>
+      <span>Área inicial genérica.</span>
+    </footer>
+    <script>
+      document.getElementById("nomeUsuario").textContent =
+        sessionStorage.NOME_USUARIO || "visitante";
+    </script>
+  </body>
+</html>

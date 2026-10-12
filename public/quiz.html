@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de exemplo</title>
+    <link rel="stylesheet" href="stylequizindividual.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a href="paginadeEntrada.html" class="logo">Meu Projeto</a>
+        <nav>
+          <a href="paginadeEntrada.html">Início</a>
+          <a href="geralquiz.html">Quizzes</a>
+          <a href="dashboard.html">Painel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="container">
+      <div id="questionario" class="card">
+        <p>Pergunta <span id="num"></span> / <span id="total"></span></p>
+        <h2 id="pergunta"></h2>
+        <div id="opcoes"></div>
+        <p id="mensagem"></p>
+        <button onclick="responder()">Responder</button>
+      </div>
+      <div id="final" class="card" style="display:none">
+        <h2>Resultado</h2>
+        <p id="resultado"></p>
+        <button onclick="location.reload()">Refazer quiz</button>
+        <button onclick="location.href='geralquiz.html'">Outros quizzes</button>
+      </div>
+    </main>
+
+    <script>
+      // Edite o título e as perguntas para criar questionários do seu tema.
+      const titulo =
+        new URLSearchParams(location.search).get("tema") ||
+        "Conhecimentos gerais";
+      document.title = titulo + " | Meu Projeto";
+
+      const questionSets = {
+        "Conhecimentos gerais": [
+          {
+            pergunta: "Qual é a capital do Brasil?",
+            opcoes: ["São Paulo", "Brasília", "Rio de Janeiro", "Salvador"],
+            correta: 1
+          },
+          {
+            pergunta: "Quantos dias tem uma semana?",
+            opcoes: ["Cinco", "Seis", "Sete", "Oito"],
+            correta: 2
+          },
+          {
+            pergunta: "Qual destes é um planeta do Sistema Solar?",
+            opcoes: ["Lua", "Marte", "Sol", "Sirius"],
+            correta: 1
+          }
+        ],
+        "Leitura e interpretação": [
+          {
+            pergunta:
+              "Leia: 'A equipe publicou um novo material para os participantes.' O que foi publicado?",
+            opcoes: [
+              "Uma reunião",
+              "Um novo material",
+              "Um calendário",
+              "Uma pesquisa"
+            ],
+            correta: 1
+          },
+          {
+            pergunta:
+              "Na frase 'O conteúdo está disponível para todos', quem pode acessá-lo?",
+            opcoes: [
+              "Somente a equipe",
+              "Todos",
+              "Apenas convidados",
+              "Ninguém"
+            ],
+            correta: 1
+          },
+          {
+            pergunta: "Qual é a finalidade mais provável de um título?",
+            opcoes: [
+              "Apresentar o assunto",
+              "Encerrar um texto",
+              "Listar autores",
+              "Contar páginas"
+            ],
+            correta: 0
+          }
+        ],
+        "Meu novo quiz": [
+          {
+            pergunta: "Substitua pelo enunciado de exemplo.",
+            opcoes: ["Opção A", "Opção B", "Opção C", "Opção D"],
+            correta: 0
+          },
+          {
+            pergunta: "Adicione aqui outra pergunta.",
+            opcoes: ["Opção A", "Opção B", "Opção C", "Opção D"],
+            correta: 1
+          }
+        ]
+      };
+
+      const perguntas = questionSets[titulo] || questionSets["Meu novo quiz"];
+      let atual = 0;
+      let acertos = 0;
+      document.getElementById("total").textContent = perguntas.length;
+
+      function carregarPergunta() {
+        document.getElementById("num").textContent = atual + 1;
+        document.getElementById("pergunta").textContent =
+          perguntas[atual].pergunta;
+        const opcoes = document.getElementById("opcoes");
+        opcoes.replaceChildren();
+
+        perguntas[atual].opcoes.forEach(function (texto, indice) {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "opcao";
+          input.value = indice;
+
+          const span = document.createElement("span");
+          span.textContent = texto;
+          label.append(input, span);
+          opcoes.appendChild(label);
+        });
+      }
+
+      function responder() {
+        const selecionada = document.querySelector(
+          'input[name="opcao"]:checked'
+        );
+
+        if (!selecionada) {
+          document.getElementById("mensagem").textContent =
+            "Selecione uma opção.";
+          return;
+        }
+
+        if (Number(selecionada.value) === perguntas[atual].correta) {
+          acertos++;
+        }
+        atual++;
+
+        if (atual < perguntas.length) {
+          document.getElementById("mensagem").textContent = "";
+          carregarPergunta();
+          return;
+        }
+
+        document.getElementById("questionario").style.display = "none";
+        document.getElementById("final").style.display = "block";
+        const nota = Number((acertos / perguntas.length * 10).toFixed(1));
+        document.getElementById("resultado").textContent =
+          `Você acertou ${acertos} de ${perguntas.length}. Nota: ${nota.toFixed(1)} de 10.`;
+
+        if (sessionStorage.ID_USUARIO) {
+          fetch("/quiz/salvarResultado", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              idUsuario: sessionStorage.ID_USUARIO,
+              quiz: titulo,
+              nota: nota
+            })
+          });
+        }
+      }
+
+      carregarPergunta();
+    </script>
+  </body>
+</html>

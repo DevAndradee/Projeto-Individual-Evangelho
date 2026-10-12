@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Projeto | Painel</title>
+    <link rel="stylesheet" href="styleDash.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a href="index.html" class="logo">Meu Projeto</a>
+        <nav>
+          <a href="./paginadeEntrada.html">Página inicial</a>
+          <a href="./geralquiz.html">Questionários</a>
+          <a href="./top5.html">Minha lista</a>
+          <a href="index.html" onclick="sessionStorage.clear()">Sair</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="titulo-dashboard">
+      <h1>Painel de resultados</h1>
+    </div>
+    <div class="alinhar">
+      <div class="card">
+        MAIOR NOTA:
+        <div id="kpiMaiornota">—</div>
+      </div>
+      <div class="card">
+        MENOR NOTA:
+        <div id="kpiMenornota">—</div>
+      </div>
+    </div>
+    <div id="div_grafico" class="grafico">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById("myChart");
+      const idUsuario = sessionStorage.ID_USUARIO;
+      const dadosExemplo = [
+        { nome_quiz: "Questionário 1", maiorNota: 7.5 },
+        { nome_quiz: "Questionário 2", maiorNota: 8.0 },
+        { nome_quiz: "Questionário 3", maiorNota: 6.5 }
+      ];
+
+      function exibirResultados(dados) {
+        const resultados = dados.length ? dados : dadosExemplo;
+        const nomes = resultados.map(function (item) {
+          return item.nome_quiz;
+        });
+        const notas = resultados.map(function (item) {
+          return Number(item.maiorNota) || 0;
+        });
+
+        document.getElementById("kpiMaiornota").textContent =
+          Math.max(...notas).toFixed(1);
+        document.getElementById("kpiMenornota").textContent =
+          Math.min(...notas).toFixed(1);
+
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: nomes,
+            datasets: [
+              {
+                label: "Melhor nota por questionário",
+                data: notas,
+                backgroundColor: "#2563eb",
+                borderWidth: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 10
+              }
+            }
+          }
+        });
+      }
+
+      fetch(`/quiz/maiorNota?idUsuario=${encodeURIComponent(idUsuario || "")}`)
+        .then(function (resposta) {
+          if (!resposta.ok) {
+            throw new Error("Falha ao carregar resultados");
+          }
+          return resposta.json();
+        })
+        .then(function (dados) {
+          exibirResultados(dados || []);
+        })
+        .catch(function (erro) {
+          console.log("Exibindo dados genéricos de exemplo:", erro);
+          exibirResultados([]);
+        });
+    </script>
+  </body>
+</html>
