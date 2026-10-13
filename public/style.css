@@ -515,6 +515,72 @@ a {
     margin-top: 18px;
 }
 
+.member-home {
+    background: #f7f0df;
+    color: #3f321f;
+}
+
+.member-home .app-main {
+    width: min(1100px, 86%);
+}
+
+.member-home .member-hero {
+    padding: 40px;
+    border: 1px solid #e8dcc3;
+    border-left: 4px solid #c9a66b;
+    background: #fffaf0;
+    box-shadow: 0 8px 20px rgba(75, 60, 33, .07);
+}
+
+.member-home .eyebrow {
+    color: #8a6935;
+}
+
+.member-home .member-hero h1,
+.member-home .feature h3 {
+    color: #3f321f;
+}
+
+.member-home .member-hero p,
+.member-home .feature p {
+    color: #75664e;
+}
+
+.member-home .member-hero .button {
+    background: #4b3c21;
+    color: #fffaf0;
+}
+
+.member-home .member-hero .button:hover {
+    background: #795c30;
+}
+
+.member-home .feature {
+    border: 1px solid #e8dcc3;
+    background: #fffaf0;
+    box-shadow: 0 8px 20px rgba(75, 60, 33, .07);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.member-home .feature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(75, 60, 33, .12);
+}
+
+.member-home .feature > span {
+    border-radius: 4px;
+    background: #efe3cb;
+    color: #70552c;
+}
+
+.member-home .feature .text-link {
+    color: #6a4b20;
+}
+
+.member-home .feature .text-link:hover {
+    color: #3f321f;
+}
+
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
