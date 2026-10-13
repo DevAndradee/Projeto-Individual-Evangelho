@@ -59,10 +59,23 @@
           return Number(item.maiorNota) || 0;
         });
 
+        let maiorNota = notas[0];
+        let menorNota = notas[0];
+
+        for (let i = 1; i < notas.length; i++) {
+          if (notas[i] > maiorNota) {
+            maiorNota = notas[i];
+          }
+
+          if (notas[i] < menorNota) {
+            menorNota = notas[i];
+          }
+        }
+
         document.getElementById("kpiMaiornota").textContent =
-          Math.max(...notas).toFixed(1);
+          maiorNota.toFixed(1);
         document.getElementById("kpiMenornota").textContent =
-          Math.min(...notas).toFixed(1);
+          menorNota.toFixed(1);
 
         new Chart(ctx, {
           type: "bar",
