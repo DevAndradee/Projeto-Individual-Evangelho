@@ -7,8 +7,8 @@
 
 body {
     min-height: 100vh;
-    color: #fff;
-    background: #081520
+    color: #3f321f;
+    background: #f7f0df
 }
 
 header {
@@ -23,7 +23,7 @@ header {
 
 .header {
     width: 80%;
-    background: #000;
+    background: #f2e4c5;
     border-radius: 40px;
     padding: 12px 25px;
     display: flex;
@@ -32,8 +32,19 @@ header {
 }
 
 .logo {
-    color: #fff;
+    display: flex;
+    align-items: center;
+    color: #4b3c21;
     text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 55px;
+    height: 42px;
+    margin-right: 10px;
+    flex: 0 0 auto;
+    object-fit: contain;
     font-weight: 600
 }
 
@@ -44,14 +55,14 @@ nav {
 }
 
 nav a {
-    color: #fff;
+    color: #4b3c21;
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 20px
 }
 
 nav a:hover {
-    background: #1e293b
+    background: #dfbb77
 }
 
 #container {
@@ -67,14 +78,15 @@ nav a:hover {
     width: min(500px, 100%);
     padding: 30px;
     border-radius: 20px;
-    background: rgba(17, 24, 39, .96);
-    box-shadow: 0 0 20px #0006
+    border: 1px solid #e8dcc3;
+    background: #fffaf0;
+    box-shadow: 0 8px 24px rgba(75, 60, 33, .1)
 }
 
 .card p {
     font-size: 16px;
     margin-bottom: 18px;
-    color: #cbd5e1
+    color: #75664e
 }
 
 .card h2 {
@@ -89,16 +101,17 @@ nav a:hover {
     padding: 12px;
     margin-bottom: 10px;
     border-radius: 9px;
-    background: #1e293b;
+    background: #f2e4c5;
+    color: #4b3c21;
     cursor: pointer
 }
 
 .card label:has(input:checked) {
-    outline: 1px solid #3b82f6
+    outline: 2px solid #b08a50
 }
 
 .card input {
-    accent-color: #2563eb
+    accent-color: #795c30
 }
 
 .card button {
@@ -106,17 +119,17 @@ nav a:hover {
     padding: 11px 17px;
     border: 0;
     border-radius: 9px;
-    background: #2563eb;
-    color: #fff;
+    background: #4b3c21;
+    color: #fffaf0;
     font-size: 14px;
     cursor: pointer
 }
 
 .card button:hover {
-    background: #1d4ed8
+    background: #795c30
 }
 
 #mensagem {
-    color: #fca5a5;
+    color: #8b3a32;
     font-size: 13px
 }
