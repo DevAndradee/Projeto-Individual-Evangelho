@@ -9,7 +9,7 @@ body{
     width: 100%;
     height: 100vh;
     overflow: hidden;
-    background: #081520;
+    background: #f7f0df;
 }
 
 /* HEADER */
@@ -105,7 +105,7 @@ nav a:hover{
     justify-content: center;
     align-items: center;
 
-    background: linear-gradient(135deg, #081520, #111827);
+    background: linear-gradient(135deg, #f7f0df, #efe3cb);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -119,15 +119,16 @@ nav a:hover{
 }
 
 .card{
-    background: black;
+    background: #fffaf0;
 
     padding: 35px;
 
     border-radius: 20px;
 
-    color: white;
+    color: #3f321f;
 
-    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    border: 1px solid #e8dcc3;
+    box-shadow: 0 12px 30px rgba(75, 60, 33, 0.12);
 }
 
 .card h2{
@@ -159,14 +160,19 @@ nav a:hover{
 
     padding: 12px;
 
-    border: none;
+    border: 1px solid #dfcfad;
     outline: none;
 
     border-radius: 10px;
 
-    background: rgba(255,255,255,0.15);
+    background: #fbf7ed;
 
-    color: white;
+    color: #3f321f;
+}
+
+.campo input:focus{
+    border-color: #9a7743;
+    box-shadow: 0 0 0 3px rgba(176, 138, 80, 0.16);
 }
 
 .botao{
@@ -178,13 +184,17 @@ nav a:hover{
 
     border-radius: 10px;
 
-    background: linear-gradient(45deg, #3b82f6, #2563eb);
+    background: #4b3c21;
 
-    color: white;
+    color: #fffaf0;
 
     font-weight: bold;
 
     cursor: pointer;
+}
+
+.botao:hover{
+    background: #795c30;
 }
 
 .cadastro{
@@ -192,11 +202,11 @@ nav a:hover{
 
     text-align: center;
 
-    color: white;
+    color: #75664e;
 }
 
 .cadastro a{
-    color: #3b82f6;
+    color: #6a4b20;
 
     text-decoration: none;
 
@@ -212,13 +222,14 @@ nav a:hover{
 
     border-radius: 10px;
 
-    background: rgba(255,0,0,0.2);
+    background: #f7e4dd;
 
-    color: white;
+    color: #8b3a32;
 
     text-align: center;
 }
 
 .card_erro.sucesso{
-    background: rgba(0,255,0,0.2);
+    background: #e8efdc;
+    color: #435b32;
 }
