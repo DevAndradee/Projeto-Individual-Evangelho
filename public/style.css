@@ -253,6 +253,40 @@ a {
     margin-bottom: 0;
 }
 
+.contato-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.contato-link {
+    display: flex;
+    min-height: 64px;
+    padding: 10px 18px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 16px;
+    background: #f2e4c5;
+    color: #4b3c21;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contato-link:hover {
+    transform: translateY(-2px);
+    background: #e8d4ad;
+}
+
+.contato-icone {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
 .site-footer {
     display: flex;
     width: 80%;
