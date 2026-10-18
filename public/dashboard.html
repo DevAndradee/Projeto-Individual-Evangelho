@@ -29,72 +29,91 @@
       </div>
     </header>
 
-    <div class="titulo-dashboard">
-      <h1>Painel de resultados</h1>
-    </div>
-    <div class="alinhar">
-      <div class="card">
-        MAIOR NOTA:
-        <div id="kpiMaiornota">—</div>
-      </div>
-      <div class="card">
-        MENOR NOTA:
-        <div id="kpiMenornota">—</div>
-      </div>
-    </div>
-    <div id="div_grafico" class="grafico">
-      <canvas id="myChart"></canvas>
-    </div>
+    <main class="dashboard-main">
+      <section class="titulo-dashboard">
+        <h1>Painel de resultados</h1>
+        <p>Veja sua melhor nota em cada questionário.</p>
+      </section>
+      <section class="alinhar" aria-label="Resumo das notas">
+        <article class="card">
+          <h2>Maior nota</h2>
+          <p id="kpiMaiornota">—</p>
+        </article>
+        <article class="card">
+          <h2>Menor nota</h2>
+          <p id="kpiMenornota">—</p>
+        </article>
+      </section>
+      <p id="mensagemDashboard" class="mensagem-dashboard" role="status" aria-live="polite"></p>
+      <section id="div_grafico" class="grafico" aria-label="Gráfico das melhores notas por questionário">
+        <canvas id="myChart"></canvas>
+      </section>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-      const ctx = document.getElementById("myChart");
-      const idUsuario = sessionStorage.ID_USUARIO;
-      const dadosExemplo = [
-        { nome_quiz: "Questionário 1", maiorNota: 7.5 },
-        { nome_quiz: "Questionário 2", maiorNota: 8.0 },
-        { nome_quiz: "Questionário 3", maiorNota: 6.5 }
+      var idUsuario = sessionStorage.ID_USUARIO;
+      var mensagemDashboard = document.getElementById("mensagemDashboard");
+      var kpiMaiorNota = document.getElementById("kpiMaiornota");
+      var kpiMenorNota = document.getElementById("kpiMenornota");
+      var canvasGrafico = document.getElementById("myChart");
+      var nomesQuizzes = [
+        "José do Egito",
+        "As pragas do Egito",
+        "Davi e Golias"
       ];
 
-      function exibirResultados(dados) {
-        const resultados = dados.length ? dados : dadosExemplo;
-        const nomes = resultados.map(function (item) {
-          return item.nome_quiz;
-        });
-        const notas = resultados.map(function (item) {
-          return Number(item.maiorNota) || 0;
-        });
+      function mostrarResultados(dados) {
+        var notas = [0, 0, 0];
+        var temResultado = false;
 
-        let maiorNota = notas[0];
-        let menorNota = notas[0];
-
-        for (let i = 1; i < notas.length; i++) {
-          if (notas[i] > maiorNota) {
-            maiorNota = notas[i];
+        for (var i = 0; i < dados.length; i++) {
+          if (dados[i].nome_quiz === "José do Egito") {
+            notas[0] = Number(dados[i].maiorNota);
+            temResultado = true;
           }
 
-          if (notas[i] < menorNota) {
-            menorNota = notas[i];
+          if (dados[i].nome_quiz === "As pragas do Egito") {
+            notas[1] = Number(dados[i].maiorNota);
+            temResultado = true;
+          }
+
+          if (dados[i].nome_quiz === "Davi e Golias") {
+            notas[2] = Number(dados[i].maiorNota);
+            temResultado = true;
           }
         }
 
-        document.getElementById("kpiMaiornota").textContent =
-          maiorNota.toFixed(1);
-        document.getElementById("kpiMenornota").textContent =
-          menorNota.toFixed(1);
+        if (temResultado) {
+          var maiorNota = notas[0];
+          var menorNota = 0;
 
-        new Chart(ctx, {
+          for (var i = 0; i < notas.length; i++) {
+            if (notas[i] > maiorNota) {
+              maiorNota = notas[i];
+            }
+
+            if (notas[i] > 0 && (menorNota === 0 || notas[i] < menorNota)) {
+              menorNota = notas[i];
+            }
+          }
+
+          kpiMaiorNota.textContent = maiorNota.toFixed(1);
+          kpiMenorNota.textContent = menorNota.toFixed(1);
+        }
+
+        new Chart(canvasGrafico, {
           type: "bar",
           data: {
-            labels: nomes,
-            datasets: [
-              {
-                label: "Melhor nota por questionário",
-                data: notas,
-                backgroundColor: "#2563eb",
-                borderWidth: 1
-              }
-            ]
+            labels: nomesQuizzes,
+            datasets: [{
+              label: "Maior nota",
+              data: notas,
+              backgroundColor: ["#b08a50", "#c8a66a", "#dfbb77"],
+              borderColor: "#795c30",
+              borderWidth: 1,
+              borderRadius: 8
+            }]
           },
           options: {
             responsive: true,
@@ -102,27 +121,50 @@
             scales: {
               y: {
                 beginAtZero: true,
-                max: 10
+                max: 10,
+                ticks: {
+                  stepSize: 1
+                }
               }
             }
           }
         });
       }
 
-      fetch(`/quiz/maiorNota?idUsuario=${encodeURIComponent(idUsuario || "")}`)
-        .then(function (resposta) {
-          if (!resposta.ok) {
-            throw new Error("Falha ao carregar resultados");
-          }
-          return resposta.json();
-        })
-        .then(function (dados) {
-          exibirResultados(dados || []);
-        })
-        .catch(function (erro) {
-          console.log("Exibindo dados genéricos de exemplo:", erro);
-          exibirResultados([]);
-        });
+      function carregarResultados() {
+        if (!idUsuario) {
+          mensagemDashboard.textContent = "Entre na sua conta para ver seus resultados.";
+          return;
+        }
+
+        fetch("/quiz/maiorNota?idUsuario=" + encodeURIComponent(idUsuario))
+          .then(function (resposta) {
+            if (!resposta.ok) {
+              throw new Error("Não foi possível carregar os resultados.");
+            }
+
+            return resposta.json();
+          })
+          .then(function (dados) {
+            if (!Array.isArray(dados)) {
+              throw new Error("Os resultados recebidos estão em um formato inválido.");
+            }
+
+            if (dados.length === 0) {
+              mensagemDashboard.textContent = "Você ainda não tem resultados de questionários.";
+            } else {
+              mensagemDashboard.textContent = "";
+            }
+
+            mostrarResultados(dados);
+          })
+          .catch(function (erro) {
+            console.error("Erro ao carregar resultados do painel:", erro);
+            mensagemDashboard.textContent = "Ocorreu um erro ao carregar seus resultados. Tente novamente.";
+          });
+      }
+
+      carregarResultados();
     </script>
   </body>
 </html>

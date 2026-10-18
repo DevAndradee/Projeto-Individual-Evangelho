@@ -7,9 +7,17 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .8)), #081520;
+    background:
+        linear-gradient(rgba(8, 12, 18, 0.86), rgba(8, 12, 18, 0.9)),
+        #081520;
     background-attachment: fixed;
-    color: #111827;
+    color: #fffaf0;
+}
+
+.dashboard-main {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 1px 0 40px;
 }
 
 header {
@@ -24,7 +32,7 @@ header {
 
 .header {
     width: 80%;
-    background: #f2e4c5;
+    background: #15120e;
     border-radius: 40px;
     padding: 12px 25px;
     display: flex;
@@ -35,7 +43,7 @@ header {
 .logo {
     display: flex;
     align-items: center;
-    color: #4b3c21;
+    color: #fffaf0;
     text-decoration: none;
     font-weight: 600;
 }
@@ -50,54 +58,82 @@ header {
 }
 nav { display: flex; gap: 20px; }
 nav a {
-    color: #4b3c21;
+    color: #fffaf0;
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 20px;
     transition: .3s;
 }
-nav a:hover { background: #dfbb77; }
+nav a:hover { background: rgba(255, 250, 240, 0.12); }
 
 .titulo-dashboard {
-    display: flex;
-    justify-content: center;
-    margin: 110px auto 0;
-    color: #fff;
+    margin: 125px auto 0;
+    color: #fffaf0;
     text-align: center;
 }
-.titulo-dashboard h1 { font-size: 38px; }
+.titulo-dashboard h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.titulo-dashboard p {
+    margin-top: 10px;
+    color: #e2d2b5;
+}
 
 .grafico {
     width: min(1100px, 90%);
     height: 600px;
-    margin: 35px auto 50px;
-    background: #fff;
+    margin: 25px auto 50px;
+    background: #fffaf0;
+    border: 1px solid rgba(255, 250, 240, 0.85);
     border-radius: 25px;
     padding: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.3);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 .alinhar {
     display: flex;
     justify-content: center;
     gap: 30px;
-    margin-top: 35px;
+    margin: 55px auto 0;
     flex-wrap: wrap;
 }
 .card {
-    width: 300px;
+    width: min(300px, 90%);
     min-height: 140px;
     padding: 20px;
-    border: 1px solid rgba(255,255,255,.96);
+    border: 1px solid rgba(255, 255, 255, 0.96);
     border-radius: 20px;
-    background: #fff;
+    background: #fffaf0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    box-shadow: 0 8px 32px rgba(0,0,0,.3);
-    font-size: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: #4b3c21;
+}
+
+.card h2 {
+    color: #6f5b3b;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.card p {
+    margin-top: 8px;
+    color: #4b3c21;
+    font-size: 34px;
     font-weight: 600;
+}
+
+.mensagem-dashboard {
+    min-height: 24px;
+    margin: 20px auto 0;
+    color: #f2e4c5;
+    text-align: center;
 }
 
 @media (max-width: 700px) {
@@ -105,5 +141,9 @@ nav a:hover { background: #dfbb77; }
     nav { gap: 3px; }
     nav a { padding: 8px 7px; font-size: 11px; }
     .grafico { height: 400px; padding: 15px; }
-    .titulo-dashboard h1 { font-size: 30px; }
+    .titulo-dashboard { margin-top: 110px; }
+    .alinhar { gap: 14px; margin-top: 35px; }
+    .card { width: min(220px, 44%); min-height: 110px; }
+    .card h2 { font-size: 13px; }
+    .card p { font-size: 29px; }
 }

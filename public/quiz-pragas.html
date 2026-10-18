@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As pragas do Egito | Meu Projeto</title>
+    <link rel="stylesheet" href="stylequizindividual.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a href="index.html" class="logo">
+          <img class="brand-logo" src="imagemVideo/emblema-fe-transparente.png" alt="">
+          Meu Projeto
+        </a>
+        <nav>
+          <a href="paginadeEntrada.html">Início</a>
+          <a href="geralquiz.html">Quizzes</a>
+          <a href="dashboard.html">Painel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="container">
+      <section id="questionario" class="card">
+        <p>Pergunta <span id="num"></span> / <span id="total"></span></p>
+        <h1 id="tituloQuiz">As pragas do Egito</h1>
+        <h2 id="pergunta"></h2>
+        <div id="opcoes"></div>
+        <p id="mensagem" role="status" aria-live="polite"></p>
+        <button id="botaoResponder" type="button">Responder</button>
+      </section>
+      <section id="final" class="card" style="display: none">
+        <h2>Resultado</h2>
+        <p id="resultado"></p>
+        <p id="mensagemFinal" role="status" aria-live="polite"></p>
+        <button id="botaoRefazer" type="button">Refazer quiz</button>
+        <button id="botaoOutrosQuizzes" type="button">Outros quizzes</button>
+        <button id="botaoPainel" type="button">Painel</button>
+      </section>
+    </main>
+
+    <script>
+      var tituloQuiz = "As pragas do Egito";
+      var perguntasQuiz = [
+        {
+          pergunta: "Quem pediu ao faraó que libertasse o povo de Israel?",
+          opcoes: ["Davi", "Moisés", "José", "Salomão"],
+          correta: 1
+        },
+        {
+          pergunta: "Em que o rio Nilo se transformou durante uma das pragas?",
+          opcoes: ["Em leite", "Em areia", "Em sangue", "Em gelo"],
+          correta: 2
+        },
+        {
+          pergunta: "Qual destes animais apareceu em grande quantidade no Egito?",
+          opcoes: ["Rãs", "Leões", "Camelos", "Ovelhas"],
+          correta: 0
+        },
+        {
+          pergunta: "O que cobriu o Egito durante três dias?",
+          opcoes: ["Neve", "Escuridão", "Fumaça", "Chuva"],
+          correta: 1
+        },
+        {
+          pergunta: "O que o faraó fez depois da última praga?",
+          opcoes: [
+            "Deixou o povo de Israel partir",
+            "Mudou-se para Canaã",
+            "Construiu um barco",
+            "Tornou-se pastor"
+          ],
+          correta: 0
+        }
+      ];
+      var numeroPergunta = document.getElementById("num");
+      var totalPerguntas = document.getElementById("total");
+      var textoPergunta = document.getElementById("pergunta");
+      var opcoesPergunta = document.getElementById("opcoes");
+      var mensagem = document.getElementById("mensagem");
+      var mensagemFinal = document.getElementById("mensagemFinal");
+      var questionario = document.getElementById("questionario");
+      var telaFinal = document.getElementById("final");
+      var textoResultado = document.getElementById("resultado");
+      var perguntaAtual = 0;
+      var acertos = 0;
+
+      totalPerguntas.textContent = perguntasQuiz.length;
+
+      function carregarPergunta() {
+        var pergunta = perguntasQuiz[perguntaAtual];
+        numeroPergunta.textContent = perguntaAtual + 1;
+        textoPergunta.textContent = pergunta.pergunta;
+        opcoesPergunta.innerHTML = "";
+
+        for (var i = 0; i < pergunta.opcoes.length; i++) {
+          var label = document.createElement("label");
+          var input = document.createElement("input");
+          var textoOpcao = document.createElement("span");
+
+          input.type = "radio";
+          input.name = "opcao";
+          input.value = i;
+          textoOpcao.textContent = pergunta.opcoes[i];
+
+          label.appendChild(input);
+          label.appendChild(textoOpcao);
+          opcoesPergunta.appendChild(label);
+        }
+      }
+
+      function responderPergunta() {
+        var opcoes = document.getElementsByName("opcao");
+        var respostaEscolhida = -1;
+
+        for (var i = 0; i < opcoes.length; i++) {
+          if (opcoes[i].checked) {
+            respostaEscolhida = Number(opcoes[i].value);
+          }
+        }
+
+        if (respostaEscolhida === -1) {
+          mensagem.textContent = "Escolha uma opção antes de continuar.";
+          return;
+        }
+
+        if (respostaEscolhida === perguntasQuiz[perguntaAtual].correta) {
+          acertos++;
+        }
+
+        perguntaAtual++;
+
+        if (perguntaAtual < perguntasQuiz.length) {
+          mensagem.textContent = "";
+          carregarPergunta();
+          return;
+        }
+
+        finalizarQuiz();
+      }
+
+      function finalizarQuiz() {
+        var nota = Number(((acertos / perguntasQuiz.length) * 10).toFixed(1));
+
+        questionario.style.display = "none";
+        telaFinal.style.display = "block";
+        textoResultado.textContent =
+          "Você acertou " + acertos + " de " + perguntasQuiz.length +
+          ". Sua nota foi " + nota.toFixed(1) + " de 10.";
+
+        if (!sessionStorage.ID_USUARIO) {
+          mensagemFinal.textContent = "Entre na sua conta para salvar este resultado.";
+          return;
+        }
+
+        fetch("/quiz/salvarResultado", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            idUsuario: sessionStorage.ID_USUARIO,
+            quiz: tituloQuiz,
+            nota: nota
+          })
+        })
+          .then(function (resposta) {
+            if (!resposta.ok) {
+              throw new Error("Não foi possível salvar o resultado.");
+            }
+
+            mensagemFinal.textContent = "Seu resultado foi salvo.";
+          })
+          .catch(function (erro) {
+            console.error("Erro ao salvar resultado do quiz:", erro);
+            mensagemFinal.textContent = "Não foi possível salvar seu resultado. Tente novamente.";
+          });
+      }
+
+      document.getElementById("botaoResponder").addEventListener("click", responderPergunta);
+      document.getElementById("botaoRefazer").addEventListener("click", function () {
+        location.reload();
+      });
+      document.getElementById("botaoOutrosQuizzes").addEventListener("click", function () {
+        location.href = "geralquiz.html";
+      });
+      document.getElementById("botaoPainel").addEventListener("click", function () {
+        location.href = "dashboard.html";
+      });
+
+      carregarPergunta();
+    </script>
+  </body>
+</html>
