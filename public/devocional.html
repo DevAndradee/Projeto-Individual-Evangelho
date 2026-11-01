@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu Projeto | Devoção diária</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styleDevocional.css">
+</head>
+<body class="devocional-body">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="imagemVideo/emblema-fe-transparente.png" alt="">
+      Meu Projeto
+    </a>
+    <nav>
+      <a href="paginadeEntrada.html">Início</a>
+      <a class="active" href="devocional.html">Devoção</a>
+      <a href="geralquiz.html">Quizzes</a>
+      <a href="dashboard.html">Painel</a>
+      <a class="button button-small" href="index.html" onclick="sessionStorage.clear()">Sair</a>
+    </nav>
+  </header>
+
+  <main class="devocional-main">
+    <section class="devocional-cabecalho">
+      <div>
+        <span class="eyebrow">PALAVRA DE HOJE</span>
+        <h1 id="tituloPalavra">Sua devoção do dia</h1>
+        <p id="dataPalavra"></p>
+      </div>
+      <div class="rank-badge"><span>Seu rank</span><strong id="rankUsuario">Semente da Fé</strong></div>
+    </section>
+
+    <section class="devocional-grid">
+      <article class="palavra-card">
+        <span class="aspas">“</span>
+        <blockquote id="versiculo"></blockquote>
+        <cite id="referencia"></cite>
+        <div class="reflexao">
+          <h2>Reflexão</h2>
+          <p id="textoReflexao"></p>
+        </div>
+        <div class="oracao">
+          <h2>Momento de oração</h2>
+          <p id="textoOracao"></p>
+        </div>
+        <button id="botaoConcluir" class="botao-concluir" type="button">Concluir devoção de hoje</button>
+        <p id="mensagemStatus" class="mensagem-status" role="status"></p>
+      </article>
+
+      <aside class="progresso-coluna">
+        <article class="progresso-card">
+          <h2>Minha jornada</h2>
+          <div class="medidas">
+            <div><strong id="sequenciaAtual">0</strong><span>dias seguidos</span></div>
+            <div><strong id="totalDevocoes">0</strong><span>devocões</span></div>
+            <div><strong id="maiorSequencia">0</strong><span>melhor sequência</span></div>
+          </div>
+          <div class="rank-progress">
+            <div class="rank-progress-top"><span>Progresso</span><span id="textoProgresso"></span></div>
+            <div class="barra"><span id="barraProgresso"></span></div>
+          </div>
+        </article>
+        <article class="progresso-card ranks-card">
+          <h2>Ranks da devoção</h2>
+          <div id="listaRanks" class="lista-ranks"></div>
+        </article>
+        <article class="progresso-card historico-card">
+          <h2>Últimos dias</h2>
+          <div id="listaHistorico" class="lista-historico"></div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    var idUsuario = sessionStorage.ID_USUARIO;
+    var botaoConcluir = document.getElementById("botaoConcluir");
+    var mensagemStatus = document.getElementById("mensagemStatus");
+
+    function mostrarResumo(resumo) {
+      document.getElementById("tituloPalavra").textContent = resumo.palavra.titulo;
+      document.getElementById("dataPalavra").textContent = new Date(resumo.data + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("versiculo").textContent = resumo.palavra.versiculo;
+      document.getElementById("referencia").textContent = resumo.palavra.referencia;
+      document.getElementById("textoReflexao").textContent = resumo.palavra.reflexao;
+      document.getElementById("textoOracao").textContent = resumo.palavra.oracao;
+      document.getElementById("rankUsuario").textContent = resumo.rank;
+      document.getElementById("sequenciaAtual").textContent = resumo.sequenciaAtual;
+      document.getElementById("totalDevocoes").textContent = resumo.totalDevocoes;
+      document.getElementById("maiorSequencia").textContent = resumo.maiorSequencia;
+      document.getElementById("barraProgresso").style.width = resumo.progressoRank + "%";
+      document.getElementById("textoProgresso").textContent = resumo.progressoRank + "%";
+
+      var listaRanks = document.getElementById("listaRanks");
+      listaRanks.innerHTML = "";
+      resumo.listaRanks.forEach(function (item) {
+        var linha = document.createElement("div");
+        linha.className = "rank-item-lista";
+        if (item.nome === resumo.rank) linha.className += " atual";
+        linha.innerHTML = "<strong>" + item.nome + "</strong><span>" + item.minimo + " devoções</span>";
+        listaRanks.appendChild(linha);
+      });
+
+      if (resumo.proximoRank) {
+        var falta = resumo.listaRanks.find(function (item) { return item.nome === resumo.proximoRank; });
+        if (falta) document.getElementById("textoProgresso").textContent = resumo.totalDevocoes + " / " + falta.minimo;
+      } else {
+        document.getElementById("textoProgresso").textContent = "Rank máximo";
+      }
+
+      if (resumo.hojeFeito) {
+        botaoConcluir.disabled = true;
+        botaoConcluir.textContent = "Devoção concluída hoje ✓";
+        mensagemStatus.textContent = "Que Deus abençoe o seu dia.";
+      } else {
+        botaoConcluir.disabled = false;
+        botaoConcluir.textContent = "Concluir devoção de hoje";
+      }
+    }
+
+    function carregarHistorico() {
+      fetch("/devocional/historico?idUsuario=" + encodeURIComponent(idUsuario))
+        .then(function (resposta) { return resposta.json(); })
+        .then(function (dados) {
+          var lista = document.getElementById("listaHistorico");
+          lista.innerHTML = "";
+          if (!dados.length) {
+            lista.innerHTML = "<p>Nenhuma devoção concluída ainda.</p>";
+            return;
+          }
+          dados.forEach(function (item) {
+            var linha = document.createElement("div");
+            linha.className = "historico-item";
+            linha.innerHTML = "<span>✓</span> " + new Date(String(item.data).slice(0, 10) + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+            lista.appendChild(linha);
+          });
+        });
+    }
+
+    function carregarResumo() {
+      if (!idUsuario) {
+        mensagemStatus.textContent = "Faça login para registrar sua devoção.";
+        botaoConcluir.disabled = true;
+        return;
+      }
+      fetch("/devocional/hoje?idUsuario=" + encodeURIComponent(idUsuario))
+        .then(function (resposta) { if (!resposta.ok) throw new Error(); return resposta.json(); })
+        .then(mostrarResumo)
+        .catch(function () { mensagemStatus.textContent = "Não foi possível carregar a palavra de hoje."; });
+      carregarHistorico();
+    }
+
+    botaoConcluir.addEventListener("click", function () {
+      botaoConcluir.disabled = true;
+      fetch("/devocional/concluir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idUsuario: Number(idUsuario) })
+      })
+        .then(function (resposta) { if (!resposta.ok) throw new Error(); return resposta.json(); })
+        .then(function (resumo) { mostrarResumo(resumo); carregarHistorico(); })
+        .catch(function () { mensagemStatus.textContent = "Não foi possível concluir sua devoção."; botaoConcluir.disabled = false; });
+    });
+
+    carregarResumo();
+  </script>
+</body>
+</html>

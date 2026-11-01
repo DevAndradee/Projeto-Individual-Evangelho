@@ -8,9 +8,8 @@
 body {
     min-height: 100vh;
     background:
-        linear-gradient(rgba(8, 12, 18, 0.86), rgba(8, 12, 18, 0.9)),
-        #081520;
-    background-attachment: fixed;
+        linear-gradient(rgba(8, 12, 18, 0.72), rgba(8, 12, 18, 0.82)),
+        url("assets/Fundo Minimalista com Cruz e Bíblia.png") center / cover fixed;
     color: #fffaf0;
 }
 

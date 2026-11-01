@@ -14,6 +14,7 @@ var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
 var avisosRouter = require("./src/routes/avisos");
 var quizRouter = require("./src/routes/quiz");
+var devocionalRouter = require("./src/routes/devocional");
 
 app.use(cors());
 app.use(express.json());
@@ -24,6 +25,7 @@ app.use("/api", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/avisos", avisosRouter);
 app.use("/quiz", quizRouter);
+app.use("/devocional", devocionalRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`Servidor do projeto iniciado em http://${HOST_APP}:${PORTA_APP}`);
