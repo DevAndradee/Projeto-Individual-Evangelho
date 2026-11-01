@@ -167,7 +167,28 @@ a {
 
 .hero-texto {
     position: relative;
+    max-width: 900px;
     text-align: center;
+}
+
+.home-page .hero-eyebrow {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.home-page .hero-subtitulo {
+    max-width: 650px;
+    margin: 16px auto 26px;
+    color: #fffaf0;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.home-page .hero-button {
+    min-width: 180px;
 }
 
 .titulo {
@@ -251,6 +272,70 @@ a {
 
 .historia-conteudo .button {
     margin-top: 10px;
+}
+
+.recursos-conteudo {
+    width: min(950px, 90%);
+    text-align: center;
+}
+
+.recursos-conteudo h2 {
+    margin: 10px 0 38px;
+    color: #3f321f;
+    font-size: clamp(32px, 5vw, 45px);
+}
+
+.recursos-eyebrow {
+    color: #8a6935;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.recurso-card {
+    padding: 34px;
+    border: 1px solid rgba(138, 105, 53, .18);
+    border-radius: 20px;
+    background: rgba(251, 247, 237, .94);
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(75, 60, 33, .08);
+}
+
+.recurso-card h3 {
+    margin: 18px 0 10px;
+    color: #3f321f;
+    font-size: 24px;
+}
+
+.recurso-card p {
+    min-height: 78px;
+    margin: 0 0 20px;
+    color: #75664e;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.recurso-simbolo {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8d4ad;
+    color: #70552c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.recurso-card .text-link {
+    color: #70552c;
+    font-weight: 700;
 }
 
 .contato p {
@@ -843,6 +928,26 @@ a {
     .historia-conteudo {
         width: 95%;
         padding: 30px 20px;
+    }
+
+    .recursos-conteudo {
+        width: 95%;
+    }
+
+    .recursos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recurso-card {
+        padding: 28px 24px;
+    }
+
+    .recurso-card p {
+        min-height: 0;
+    }
+
+    .home-page .hero-subtitulo {
+        font-size: 16px;
     }
 
     .quiz-grid,
