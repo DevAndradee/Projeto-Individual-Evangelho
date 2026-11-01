@@ -571,8 +571,11 @@ a {
 .member-home .member-hero {
     margin-bottom: 24px;
     padding: 34px 38px;
-    border-left: 4px solid #c9a66b;
-    border-radius: 12px;
+   border: 1px solid #e8dcc3;
+   border-left: 4px solid #c9a66b;
+   border-radius: 12px;
+   background: rgba(255, 250, 240, .94);
+   box-shadow: 0 8px 20px rgba(75, 60, 33, .07);
 }
 
 .member-home .member-hero h1 {
@@ -586,7 +589,7 @@ a {
 
 .member-home .member-action {
     display: grid;
-    grid-template-columns: 42px 180px 1fr 24px;
+   grid-template-columns: 180px 1fr 24px;
     align-items: center;
     min-height: 82px;
     padding: 14px 18px;
@@ -594,17 +597,6 @@ a {
     border-bottom: 1px solid #e8dcc3;
     color: #3f321f;
     transition: .2s ease;
-}
-
-.member-home .member-action > span {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    border-radius: 50%;
-    place-items: center;
-    background: #efe3cb;
-    color: #70552c;
-    font-size: 12px;
 }
 
 .member-home .member-action strong {
@@ -632,17 +624,17 @@ a {
     }
 
     .member-home .member-action {
-        grid-template-columns: 42px 1fr 24px;
+        grid-template-columns: 1fr 24px;
         min-height: 92px;
     }
 
     .member-home .member-action small {
-        grid-column: 2;
+        grid-column: 1;
         grid-row: 2;
     }
 
     .member-home .member-action b {
-        grid-column: 3;
+        grid-column: 2;
         grid-row: 1 / 3;
     }
 }
