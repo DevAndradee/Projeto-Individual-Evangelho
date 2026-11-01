@@ -25,6 +25,14 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .progresso-coluna { display: grid; grid-template-columns: 1fr; align-content: start; gap: 18px; }
 .progresso-card { padding: 22px; }
 .jornada-card { min-height: 220px; padding: 22px 18px 18px; border-color: #d7c79f; border-radius: 22px; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(248, 242, 224, .96)); box-shadow: 0 14px 32px rgba(75, 60, 33, .10); }
+.jornada-destaque { width: 100%; min-height: 280px; margin-top: 30px; padding: 28px 30px 24px; box-sizing: border-box; border-width: 2px; box-shadow: 0 16px 38px rgba(112, 85, 44, .14); }
+.jornada-destaque .jornada-titulo div strong { font-size: clamp(28px, 3vw, 38px); }
+.jornada-destaque .medidas { margin-top: 24px; }
+.jornada-destaque .medidas div { padding: 20px 8px 18px; }
+.jornada-destaque .medidas strong { font-size: 32px; }
+.jornada-destaque .medidas span { font-size: 12px; }
+.jornada-destaque .rank-progress { margin-top: 22px; }
+.jornada-destaque .barra { height: 11px; }
 .jornada-titulo { display: flex; justify-content: space-between; align-items: center; }
 .jornada-titulo div span { display: block; color: #81755d; font-size: 12px; }
 .jornada-titulo div strong { display: block; margin-top: 3px; color: #70552c; font-family: Georgia, serif; font-size: clamp(21px, 2vw, 26px); line-height: 1.05; }
@@ -58,4 +66,4 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .rank-item-lista.bloqueado { opacity: .72; }
 @media (max-width: 980px) { .progresso-coluna { grid-template-columns: 1fr; } }
 @media (max-width: 850px) { .devocional-grid { grid-template-columns: 1fr; } .devocional-main { width: min(680px, 92%); padding-top: 115px; } }
-@media (max-width: 600px) { .site-header { height: 78px; } .site-header > .brand { height: 58px; padding: 0 10px; font-size: 0; } .brand-logo { width: 50px; margin-right: 0; } .site-header > nav { height: 58px; gap: 1px; padding: 0 8px; } .site-header nav a { padding: 7px 5px; font-size: 10px; } .devocional-cabecalho { align-items: start; gap: 12px; } .rank-badge { min-width: 130px; padding-right: 12px; } .rank-badge-simbolo { width: 36px; height: 36px; flex-basis: 36px; } .palavra-card { padding: 34px 20px 24px; } blockquote { margin-top: 35px; } }
+@media (max-width: 600px) { .site-header { height: 78px; } .site-header > .brand { height: 58px; padding: 0 10px; font-size: 0; } .brand-logo { width: 50px; margin-right: 0; } .site-header > nav { height: 58px; gap: 1px; padding: 0 8px; } .site-header nav a { padding: 7px 5px; font-size: 10px; } .devocional-cabecalho { align-items: start; gap: 12px; } .rank-badge { min-width: 130px; padding-right: 12px; } .rank-badge-simbolo { width: 36px; height: 36px; flex-basis: 36px; } .palavra-card { padding: 34px 20px 24px; } blockquote { margin-top: 35px; } .jornada-destaque { min-height: 250px; margin-top: 24px; padding: 22px 14px 18px; } .jornada-destaque .jornada-titulo div strong { font-size: 24px; } .jornada-destaque .medidas strong { font-size: 26px; } }
