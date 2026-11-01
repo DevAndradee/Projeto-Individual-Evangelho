@@ -24,18 +24,18 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .mensagem-status { min-height: 20px; margin-top: 10px; color: #61714b; text-align: center; }
 .progresso-coluna { display: grid; grid-template-columns: 1fr; align-content: start; gap: 18px; }
 .progresso-card { padding: 22px; }
-.jornada-card { border-color: #d1bd91; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(244, 236, 213, .96)); }
+.jornada-card { min-height: 220px; padding: 22px 18px 18px; border-color: #d7c79f; border-radius: 22px; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(248, 242, 224, .96)); box-shadow: 0 14px 32px rgba(75, 60, 33, .10); }
 .jornada-titulo { display: flex; justify-content: space-between; align-items: center; }
 .jornada-titulo div span { display: block; color: #81755d; font-size: 12px; }
-.jornada-titulo div strong { display: block; margin-top: 3px; color: #70552c; font-family: Georgia, serif; font-size: 20px; }
-.jornada-icone { position: relative; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(112, 85, 44, .12); border-radius: 50%; background: #b18a48; box-shadow: 0 6px 16px rgba(112, 85, 44, .18); }
+.jornada-titulo div strong { display: block; margin-top: 3px; color: #70552c; font-family: Georgia, serif; font-size: clamp(21px, 2vw, 26px); line-height: 1.05; }
+.jornada-icone { position: relative; display: grid; width: 50px; height: 50px; flex: 0 0 50px; place-items: center; border: 3px solid rgba(255, 250, 240, .7); border-radius: 50%; background: #b18a48; box-shadow: 0 6px 16px rgba(112, 85, 44, .18); }
 .rank-badge-simbolo::before, .jornada-icone::before { position: absolute; width: 3px; height: 20px; border-radius: 2px; background: white; content: ""; }
 .rank-badge-simbolo::after, .jornada-icone::after { position: absolute; width: 12px; height: 3px; margin-top: -4px; border-radius: 2px; background: white; content: ""; }
 .medidas { display: flex; margin-top: 18px; border-top: 1px solid #e8dfc7; border-bottom: 1px solid #e8dfc7; }
-.medidas div { flex: 1; min-width: 0; padding: 13px 10px; text-align: center; }
+.medidas div { flex: 1; min-width: 0; padding: 14px 4px 12px; text-align: center; }
 .medidas div + div { border-left: 1px solid #e8dfc7; }
-.medidas strong { display: block; color: #70552c; font-family: Georgia, serif; font-size: 25px; line-height: 1; }
-.medidas span { display: block; margin-top: 6px; color: #81755d; font-size: 10px; line-height: 1.3; }
+.medidas strong { display: block; color: #70552c; font-family: Georgia, serif; font-size: 24px; line-height: 1; }
+.medidas span { display: block; margin-top: 7px; color: #81755d; font-size: 11px; line-height: 1.2; }
 .rank-progress { margin-top: 18px; }
 .rank-progress-top { display: flex; justify-content: space-between; color: #81755d; font-size: 12px; }
 .barra { height: 9px; margin-top: 8px; overflow: hidden; border-radius: 20px; background: #ebe3cf; }
