@@ -8,7 +8,7 @@
 .rank-badge-simbolo { position: relative; display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #b18a48, #dbc58f); }
 .rank-badge div span { display: block; color: #8a7a58; font-size: 11px; }
 .rank-badge strong { display: block; margin-top: 3px; color: #70552c; font-size: 15px; }
-.devocional-grid { display: grid; grid-template-columns: minmax(620px, 1fr) minmax(390px, 420px); justify-content: end; gap: 24px; }
+.devocional-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .palavra-card, .progresso-card { border: 1px solid #e1d7be; border-radius: 22px; background: rgba(255, 252, 244, .96); box-shadow: 0 12px 35px rgba(75, 60, 33, .08); }
 .palavra-card { position: relative; padding: 38px 44px 32px; }
 .aspas { position: absolute; top: 20px; left: 28px; color: #d3bd89; font-family: Georgia, serif; font-size: 70px; line-height: 1; }
@@ -22,7 +22,7 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .botao-concluir:hover:not(:disabled) { background: #795c30; }
 .botao-concluir:disabled { background: #b7c09d; cursor: default; }
 .mensagem-status { min-height: 20px; margin-top: 10px; color: #61714b; text-align: center; }
-.progresso-coluna { display: grid; grid-template-columns: 1fr; align-content: start; gap: 18px; }
+.progresso-coluna { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(320px, 1.35fr) minmax(250px, 1fr); align-items: stretch; gap: 18px; }
 .progresso-card { padding: 22px; }
 .jornada-card { border-color: #d1bd91; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(244, 236, 213, .96)); }
 .jornada-titulo { display: flex; justify-content: space-between; align-items: center; }
@@ -56,5 +56,6 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .rank-item-lista.atual .rank-item-numero { background: #70552c; color: white; }
 .rank-item-lista.atual .rank-item-status { padding: 4px 7px; border-radius: 10px; background: #70552c; color: white; }
 .rank-item-lista.bloqueado { opacity: .72; }
-@media (max-width: 850px) { .devocional-grid { grid-template-columns: 1fr; } .progresso-coluna { grid-template-columns: 1fr; } .devocional-main { width: min(680px, 92%); padding-top: 115px; } }
+@media (max-width: 980px) { .progresso-coluna { grid-template-columns: 1fr; } }
+@media (max-width: 850px) { .devocional-grid { grid-template-columns: 1fr; } .devocional-main { width: min(680px, 92%); padding-top: 115px; } }
 @media (max-width: 600px) { .site-header { height: 78px; } .site-header > .brand { height: 58px; padding: 0 10px; font-size: 0; } .brand-logo { width: 50px; margin-right: 0; } .site-header > nav { height: 58px; gap: 1px; padding: 0 8px; } .site-header nav a { padding: 7px 5px; font-size: 10px; } .devocional-cabecalho { align-items: start; gap: 12px; } .rank-badge { min-width: 130px; padding-right: 12px; } .rank-badge-simbolo { width: 36px; height: 36px; flex-basis: 36px; } .palavra-card { padding: 34px 20px 24px; } blockquote { margin-top: 35px; } }
