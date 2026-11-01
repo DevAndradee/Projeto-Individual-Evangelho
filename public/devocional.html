@@ -29,7 +29,10 @@
         <h1 id="tituloPalavra">Sua devoção do dia</h1>
         <p id="dataPalavra"></p>
       </div>
-      <div class="rank-badge"><span>Seu rank</span><strong id="rankUsuario">Semente da Fé</strong></div>
+      <div class="rank-badge">
+        <span class="rank-badge-simbolo" aria-hidden="true">✦</span>
+        <div><span>Seu rank atual</span><strong id="rankUsuario">Semente da Fé</strong></div>
+      </div>
     </section>
 
     <section class="devocional-grid">
@@ -50,8 +53,8 @@
       </article>
 
       <aside class="progresso-coluna">
-        <article class="progresso-card">
-          <h2>Minha jornada</h2>
+        <article class="progresso-card jornada-card">
+          <div class="jornada-titulo"><div><span>Minha jornada</span><strong id="rankCardTitulo">Semente da Fé</strong></div><span class="jornada-icone" aria-hidden="true">✦</span></div>
           <div class="medidas">
             <div><strong id="sequenciaAtual">0</strong><span>dias seguidos</span></div>
             <div><strong id="totalDevocoes">0</strong><span>devocões</span></div>
@@ -87,6 +90,7 @@
       document.getElementById("textoReflexao").textContent = resumo.palavra.reflexao;
       document.getElementById("textoOracao").textContent = resumo.palavra.oracao;
       document.getElementById("rankUsuario").textContent = resumo.rank;
+      document.getElementById("rankCardTitulo").textContent = resumo.rank;
       document.getElementById("sequenciaAtual").textContent = resumo.sequenciaAtual;
       document.getElementById("totalDevocoes").textContent = resumo.totalDevocoes;
       document.getElementById("maiorSequencia").textContent = resumo.maiorSequencia;
@@ -95,11 +99,14 @@
 
       var listaRanks = document.getElementById("listaRanks");
       listaRanks.innerHTML = "";
-      resumo.listaRanks.forEach(function (item) {
+      resumo.listaRanks.forEach(function (item, indice) {
         var linha = document.createElement("div");
         linha.className = "rank-item-lista";
         if (item.nome === resumo.rank) linha.className += " atual";
-        linha.innerHTML = "<strong>" + item.nome + "</strong><span>" + item.minimo + " devoções</span>";
+        if (resumo.totalDevocoes >= item.minimo) linha.className += " alcancado";
+        else linha.className += " bloqueado";
+        var status = item.nome === resumo.rank ? "Atual" : (resumo.totalDevocoes >= item.minimo ? "Alcançado" : "Em breve");
+        linha.innerHTML = "<span class=\"rank-item-numero\">" + (indice + 1) + "</span><div class=\"rank-item-info\"><strong>" + item.nome + "</strong><span>" + item.minimo + " devoções</span></div><span class=\"rank-item-status\">" + status + "</span>";
         listaRanks.appendChild(linha);
       });
 
