@@ -1,5 +1,5 @@
 .devocional-body { background: linear-gradient(135deg, #edf2e6, #f8f1df); color: #3f321f; }
-.devocional-main { width: min(1320px, 92%); margin: 0 auto; padding: 125px 0 60px; }
+.devocional-main { width: min(1400px, 94%); margin: 0 auto; padding: 125px 0 60px; }
 .devocional-cabecalho { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; }
 .devocional-cabecalho h1 { margin-top: 5px; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); }
 .devocional-cabecalho p { margin-top: 6px; color: #7c704f; }
@@ -8,7 +8,7 @@
 .rank-badge-simbolo { position: relative; display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #b18a48, #dbc58f); }
 .rank-badge div span { display: block; color: #8a7a58; font-size: 11px; }
 .rank-badge strong { display: block; margin-top: 3px; color: #70552c; font-size: 15px; }
-.devocional-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+.devocional-grid { display: grid; grid-template-columns: minmax(620px, 1fr) minmax(390px, 420px); justify-content: end; gap: 24px; }
 .palavra-card, .progresso-card { border: 1px solid #e1d7be; border-radius: 22px; background: rgba(255, 252, 244, .96); box-shadow: 0 12px 35px rgba(75, 60, 33, .08); }
 .palavra-card { position: relative; padding: 38px 44px 32px; }
 .aspas { position: absolute; top: 20px; left: 28px; color: #d3bd89; font-family: Georgia, serif; font-size: 70px; line-height: 1; }
@@ -22,7 +22,7 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .botao-concluir:hover:not(:disabled) { background: #795c30; }
 .botao-concluir:disabled { background: #b7c09d; cursor: default; }
 .mensagem-status { min-height: 20px; margin-top: 10px; color: #61714b; text-align: center; }
-.progresso-coluna { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-content: start; align-items: stretch; gap: 18px; }
+.progresso-coluna { display: grid; grid-template-columns: 1fr; align-content: start; gap: 18px; }
 .progresso-card { padding: 22px; }
 .jornada-card { border-color: #d1bd91; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(244, 236, 213, .96)); }
 .jornada-titulo { display: flex; justify-content: space-between; align-items: center; }
@@ -31,10 +31,11 @@ blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif;
 .jornada-icone { position: relative; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(112, 85, 44, .12); border-radius: 50%; background: #b18a48; box-shadow: 0 6px 16px rgba(112, 85, 44, .18); }
 .rank-badge-simbolo::before, .jornada-icone::before { position: absolute; width: 3px; height: 20px; border-radius: 2px; background: white; content: ""; }
 .rank-badge-simbolo::after, .jornada-icone::after { position: absolute; width: 12px; height: 3px; margin-top: -4px; border-radius: 2px; background: white; content: ""; }
-.medidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 15px; }
-.medidas div { padding: 12px 4px; border-radius: 10px; background: #f5eedc; text-align: center; }
-.medidas strong { display: block; color: #70552c; font-size: 24px; }
-.medidas span { color: #81755d; font-size: 10px; }
+.medidas { display: flex; margin-top: 18px; border-top: 1px solid #e8dfc7; border-bottom: 1px solid #e8dfc7; }
+.medidas div { flex: 1; min-width: 0; padding: 13px 10px; text-align: center; }
+.medidas div + div { border-left: 1px solid #e8dfc7; }
+.medidas strong { display: block; color: #70552c; font-family: Georgia, serif; font-size: 25px; line-height: 1; }
+.medidas span { display: block; margin-top: 6px; color: #81755d; font-size: 10px; line-height: 1.3; }
 .rank-progress { margin-top: 18px; }
 .rank-progress-top { display: flex; justify-content: space-between; color: #81755d; font-size: 12px; }
 .barra { height: 9px; margin-top: 8px; overflow: hidden; border-radius: 20px; background: #ebe3cf; }
