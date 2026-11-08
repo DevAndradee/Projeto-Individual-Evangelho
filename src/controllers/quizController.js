@@ -1,7 +1,7 @@
 var quizModel = require("../models/quizModel");
 
 function salvarResultado(req, res) {
-    var idUsuario = Number(req.body.idUsuario);
+    var idUsuario = Number(req.session.usuario.id);
     var nomeQuiz = String(req.body.quiz || "").trim();
     var nota = Number(req.body.nota);
 
@@ -15,7 +15,7 @@ function salvarResultado(req, res) {
 }
 
 function buscarMelhoresResultados(req, res) {
-    var idUsuario = Number(req.query.idUsuario);
+    var idUsuario = Number(req.session.usuario.id);
     if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
         return res.status(400).json({ mensagem: "Informe um usuário válido." });
     }

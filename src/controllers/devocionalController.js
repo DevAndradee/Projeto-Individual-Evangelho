@@ -65,9 +65,9 @@ function obterRank(total) {
 }
 
 function validarId(req, res) {
-  var idUsuario = Number(req.query.idUsuario || req.body.idUsuario);
+  var idUsuario = Number(req.session.usuario.id);
   if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
-    res.status(400).json({ mensagem: "Informe um usuário válido." });
+    res.status(401).json({ mensagem: "Faça login para continuar." });
     return null;
   }
   return idUsuario;

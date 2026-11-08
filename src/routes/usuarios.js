@@ -12,4 +12,10 @@ router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
+router.get("/sair", function (req, res) {
+    req.session.destroy(function () {
+        res.redirect("/login.html");
+    });
+});
+
 module.exports = router;
