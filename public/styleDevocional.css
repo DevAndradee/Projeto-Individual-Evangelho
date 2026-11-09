@@ -1,67 +1,552 @@
-.devocional-body { background: linear-gradient(135deg, #edf2e6, #f8f1df); color: #3f321f; }
-.devocional-main { width: min(1400px, 94%); margin: 0 auto; padding: 125px 0 60px; }
-.devocional-cabecalho { display: flex; justify-content: flex-start; align-items: end; margin-bottom: 24px; }
-.devocional-cabecalho h1 { margin-top: 5px; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); }
-.devocional-cabecalho p { margin-top: 6px; color: #7c704f; }
-.eyebrow { color: #9a7a45; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-.devocional-grid { display: grid; grid-template-columns: minmax(620px, 1fr) minmax(390px, 430px); justify-content: end; gap: 24px; }
-.palavra-card, .progresso-card { border: 1px solid #e1d7be; border-radius: 22px; background: rgba(255, 252, 244, .96); box-shadow: 0 12px 35px rgba(75, 60, 33, .08); }
-.palavra-card { position: relative; padding: 38px 44px 32px; }
-.aspas { position: absolute; top: 20px; left: 28px; color: #d3bd89; font-family: Georgia, serif; font-size: 70px; line-height: 1; }
-blockquote { margin: 25px 10px 8px; color: #4a3b22; font-family: Georgia, serif; font-size: clamp(23px, 3vw, 34px); line-height: 1.45; text-align: center; }
-.palavra-card cite { display: block; color: #9a7a45; font-style: normal; font-weight: 700; text-align: center; }
-.reflexao, .oracao { margin-top: 28px; padding-top: 22px; border-top: 1px solid #ece4d1; }
-.reflexao h2, .oracao h2, .progresso-card h2 { margin-bottom: 8px; font-size: 17px; }
-.reflexao p, .oracao p { color: #71634a; line-height: 1.8; }
-.oracao { padding: 18px 20px; border: 0; border-left: 3px solid #c9a66b; border-radius: 0 12px 12px 0; background: #f7f0df; }
-.botao-concluir { width: 100%; margin-top: 28px; padding: 15px; border: 0; border-radius: 12px; background: #4b3c21; color: white; font-weight: 700; cursor: pointer; }
-.botao-concluir:hover:not(:disabled) { background: #795c30; }
-.botao-concluir:disabled { background: #b7c09d; cursor: default; }
-.mensagem-status { min-height: 20px; margin-top: 10px; color: #61714b; text-align: center; }
-.progresso-coluna { display: grid; grid-template-columns: 1fr; align-content: start; gap: 18px; }
-.progresso-card { padding: 22px; }
-.jornada-card { min-height: 220px; padding: 22px 18px 18px; border-color: #d7c79f; border-radius: 22px; background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(248, 242, 224, .96)); box-shadow: 0 14px 32px rgba(75, 60, 33, .10); }
-.jornada-destaque { width: 100%; min-height: 280px; margin-top: 30px; padding: 28px 30px 24px; box-sizing: border-box; border-width: 2px; box-shadow: 0 16px 38px rgba(112, 85, 44, .14); }
-.jornada-destaque .jornada-titulo div strong { font-size: clamp(28px, 3vw, 38px); }
-.jornada-destaque .medidas { margin-top: 24px; }
-.jornada-destaque .medidas div { padding: 20px 8px 18px; }
-.jornada-destaque .medidas strong { font-size: 32px; }
-.jornada-destaque .medidas span { font-size: 12px; }
-.jornada-destaque .rank-progress { margin-top: 22px; }
-.jornada-destaque .barra { height: 11px; }
-.jornada-titulo { display: flex; justify-content: space-between; align-items: center; }
-.jornada-titulo div span { display: block; color: #81755d; font-size: 12px; }
-.jornada-titulo div strong { display: block; margin-top: 3px; color: #70552c; font-family: Georgia, serif; font-size: clamp(21px, 2vw, 26px); line-height: 1.05; }
-.jornada-titulo div strong small { display: block; margin-bottom: 4px; color: #81755d; font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
-.jornada-titulo div strong span { display: block; color: #70552c; font-size: inherit; }
-.jornada-icone { position: relative; display: grid; width: 50px; height: 50px; flex: 0 0 50px; place-items: center; border: 3px solid rgba(255, 250, 240, .7); border-radius: 50%; background: #b18a48; box-shadow: 0 6px 16px rgba(112, 85, 44, .18); }
-.jornada-icone::before { position: absolute; width: 3px; height: 20px; border-radius: 2px; background: white; content: ""; }
-.jornada-icone::after { position: absolute; width: 12px; height: 3px; margin-top: -4px; border-radius: 2px; background: white; content: ""; }
-.medidas { display: flex; margin-top: 18px; border-top: 1px solid #e8dfc7; border-bottom: 1px solid #e8dfc7; }
-.medidas div { flex: 1; min-width: 0; padding: 14px 4px 12px; text-align: center; }
-.medidas div + div { border-left: 1px solid #e8dfc7; }
-.medidas strong { display: block; color: #70552c; font-family: Georgia, serif; font-size: 24px; line-height: 1; }
-.medidas span { display: block; margin-top: 7px; color: #81755d; font-size: 11px; line-height: 1.2; }
-.rank-progress { margin-top: 18px; }
-.rank-progress-top { display: flex; justify-content: space-between; color: #81755d; font-size: 12px; }
-.barra { height: 9px; margin-top: 8px; overflow: hidden; border-radius: 20px; background: #ebe3cf; }
-.barra span { display: block; height: 100%; border-radius: 20px; background: linear-gradient(90deg, #9c7c43, #d1b36e); transition: width .4s ease; }
-.lista-historico { max-height: 260px; overflow-y: auto; }
-.historico-item { padding: 10px 0; border-bottom: 1px solid #eee7d3; color: #71634a; }
-.historico-item span { margin-right: 8px; color: #718155; }
-.historico-card p { color: #81755d; }
-.lista-ranks { display: grid; gap: 8px; }
-.rank-item-lista { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 9px; padding: 10px; border: 1px solid transparent; border-radius: 11px; background: #f7f0df; color: #71634a; font-size: 12px; }
-.rank-item-numero { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #e7dcc1; color: #816940; font-weight: 700; }
-.rank-item-info { display: grid; gap: 2px; }
-.rank-item-info strong { color: #4b3c21; }
-.rank-item-info span { color: #8a7a58; }
-.rank-item-status { color: #9b8d70; font-size: 10px; }
-.rank-item-lista.alcancado { background: #f1ead7; }
-.rank-item-lista.atual { border-color: #c9a66b; background: linear-gradient(90deg, #eee1b9, #f8f2df); box-shadow: 0 5px 14px rgba(112, 85, 44, .08); }
-.rank-item-lista.atual .rank-item-numero { background: #70552c; color: white; }
-.rank-item-lista.atual .rank-item-status { padding: 4px 7px; border-radius: 10px; background: #70552c; color: white; }
-.rank-item-lista.bloqueado { opacity: .72; }
-@media (max-width: 980px) { .progresso-coluna { grid-template-columns: 1fr; } }
-@media (max-width: 850px) { .devocional-grid { grid-template-columns: 1fr; } .devocional-main { width: min(680px, 92%); padding-top: 115px; } }
-@media (max-width: 600px) { .site-header { height: 78px; } .site-header > .brand { height: 58px; padding: 0 10px; font-size: 0; } .brand-logo { width: 50px; margin-right: 0; } .site-header > nav { height: 58px; gap: 1px; padding: 0 8px; } .site-header nav a { padding: 7px 5px; font-size: 10px; } .devocional-cabecalho { align-items: start; gap: 12px; } .palavra-card { padding: 34px 20px 24px; } blockquote { margin-top: 35px; } .jornada-destaque { min-height: 250px; margin-top: 24px; padding: 22px 14px 18px; } .jornada-destaque .jornada-titulo div strong { font-size: 24px; } .jornada-destaque .medidas strong { font-size: 26px; } }
+/* Carregado depois do style.css (usa as variáveis :root definidas lá) */
+
+.devocional-body {
+    background:
+        radial-gradient(circle at 8% 4%, rgba(201, 162, 79, .20), transparent 38%),
+        radial-gradient(circle at 92% 30%, rgba(111, 127, 85, .16), transparent 40%),
+        linear-gradient(135deg, #eef2e4, var(--cream) 55%, #f8f1df);
+    color: var(--ink);
+}
+
+.devocional-main {
+    width: min(1300px, 94%);
+    margin: 0 auto;
+    padding: 135px 0 70px;
+}
+
+.devocional-cabecalho {
+    display: flex;
+    margin-bottom: 30px;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.devocional-cabecalho h1 {
+    margin-top: 10px;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.05;
+}
+
+.devocional-cabecalho p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.devocional-cabecalho p::first-letter {
+    text-transform: uppercase;
+}
+
+.devocional-grid {
+    display: grid;
+    grid-template-columns: minmax(560px, 1fr) minmax(360px, 420px);
+    justify-content: end;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ---------- Cartão da palavra do dia ---------- */
+.palavra-card,
+.progresso-card {
+    border: 1px solid var(--line);
+    background: rgba(255, 252, 244, .96);
+    box-shadow:
+        inset 0 0 0 6px rgba(255, 252, 244, .96),
+        inset 0 0 0 7px var(--line),
+        var(--shadow-soft);
+}
+
+.palavra-card {
+    position: relative;
+    padding: 56px 48px 38px;
+    border-radius: 200px 200px 24px 24px / 120px 120px 24px 24px;
+}
+
+.aspas {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 84px;
+    line-height: 1;
+    opacity: .55;
+    transform: translateX(-50%);
+}
+
+blockquote {
+    margin: 64px 10px 12px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(23px, 2.8vw, 33px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.palavra-card cite {
+    display: block;
+    color: var(--gold-deep);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.palavra-card cite::before {
+    display: block;
+    width: 44px;
+    height: 2px;
+    margin: 0 auto 16px;
+    border-radius: 2px;
+    background: var(--gold);
+    content: "";
+}
+
+.reflexao,
+.oracao {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.reflexao h2,
+.oracao h2,
+.progresso-card h2 {
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-size: 20px;
+}
+
+.reflexao p,
+.oracao p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.oracao {
+    padding: 20px 24px;
+    border: 0;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 16px 16px 0;
+    background: linear-gradient(90deg, #f3e8cc, #f9f2e0);
+}
+
+.botao-concluir {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--brown), #6a5230);
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s;
+}
+
+.botao-concluir:hover:not(:disabled) {
+    box-shadow: 0 14px 26px -12px rgba(75, 60, 33, .7);
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.botao-concluir:disabled {
+    background: linear-gradient(135deg, #a9b58a, #8d9c6c);
+    cursor: default;
+}
+
+.mensagem-status {
+    min-height: 20px;
+    margin-top: 12px;
+    color: var(--sage);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Coluna de progresso ---------- */
+.progresso-coluna {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 22px;
+}
+
+.progresso-card {
+    padding: 26px 24px;
+    border-radius: 22px 22px 16px 16px;
+}
+
+.jornada-card {
+    min-height: 220px;
+    padding: 24px 20px 20px;
+    border-color: #d7c79f;
+    background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(248, 242, 224, .96));
+}
+
+.jornada-destaque {
+    width: 100%;
+    min-height: 280px;
+    margin-top: 34px;
+    padding: 30px 30px 26px;
+    border-width: 1px;
+    border-radius: 24px 24px 16px 16px;
+}
+
+.jornada-destaque .jornada-titulo div strong {
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+.jornada-destaque .medidas {
+    margin-top: 26px;
+}
+
+.jornada-destaque .medidas div {
+    padding: 22px 8px 18px;
+}
+
+.jornada-destaque .medidas strong {
+    font-size: 36px;
+}
+
+.jornada-destaque .medidas span {
+    font-size: 12px;
+}
+
+.jornada-destaque .rank-progress {
+    margin-top: 24px;
+}
+
+.jornada-destaque .barra {
+    height: 12px;
+}
+
+.jornada-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jornada-titulo div span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.jornada-titulo div strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--gold-deep);
+    font-family: var(--serif);
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 1.05;
+}
+
+.jornada-titulo div strong small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.jornada-titulo div strong span {
+    display: block;
+    color: var(--gold-deep);
+    font-size: inherit;
+}
+
+/* medalhão com cruz */
+.jornada-icone {
+    position: relative;
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    place-items: center;
+    border: 3px solid rgba(255, 250, 240, .8);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9b765, #a67f3c);
+    box-shadow: 0 8px 18px rgba(112, 85, 44, .28), 0 0 0 5px rgba(201, 162, 79, .18);
+}
+
+.jornada-icone::before {
+    position: absolute;
+    width: 3px;
+    height: 22px;
+    border-radius: 2px;
+    background: #fff;
+    content: "";
+}
+
+.jornada-icone::after {
+    position: absolute;
+    width: 13px;
+    height: 3px;
+    margin-top: -5px;
+    border-radius: 2px;
+    background: #fff;
+    content: "";
+}
+
+.medidas {
+    display: flex;
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.medidas div {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 4px 12px;
+    text-align: center;
+}
+
+.medidas div + div {
+    border-left: 1px solid var(--line);
+}
+
+.medidas strong {
+    display: block;
+    color: var(--gold-deep);
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.medidas span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.rank-progress {
+    margin-top: 18px;
+}
+
+.rank-progress-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.barra {
+    height: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ebe3cf;
+    box-shadow: inset 0 1px 3px rgba(75, 60, 33, .15);
+}
+
+.barra span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #9c7c43, #e0bd6c);
+    transition: width .6s var(--ease);
+}
+
+/* ---------- Histórico ---------- */
+.lista-historico {
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-soft) transparent;
+}
+
+.historico-item {
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.historico-item span {
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(111, 127, 85, .15);
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.historico-card p {
+    color: var(--muted);
+}
+
+/* ---------- Lista de ranks ---------- */
+.lista-ranks {
+    display: grid;
+    gap: 9px;
+}
+
+.rank-item-lista {
+    display: grid;
+    padding: 11px 12px;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform .25s var(--ease), box-shadow .25s;
+}
+
+.rank-item-numero {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e7dcc1;
+    color: #816940;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.rank-item-info {
+    display: grid;
+    gap: 2px;
+}
+
+.rank-item-info strong {
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.rank-item-info span {
+    color: #8a7a58;
+}
+
+.rank-item-status {
+    color: #9b8d70;
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+.rank-item-lista.alcancado {
+    background: #f1ead7;
+}
+
+.rank-item-lista.alcancado .rank-item-numero {
+    background: rgba(111, 127, 85, .22);
+    color: var(--sage);
+}
+
+.rank-item-lista.atual {
+    border-color: var(--gold);
+    background: linear-gradient(90deg, #efe1b6, #f9f3e0);
+    box-shadow: 0 8px 18px -8px rgba(112, 85, 44, .35);
+    transform: scale(1.02);
+}
+
+.rank-item-lista.atual .rank-item-numero {
+    background: linear-gradient(135deg, #8a6935, #6a4b20);
+    color: #fff;
+}
+
+.rank-item-lista.atual .rank-item-status {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--brown-2);
+    color: #fff;
+}
+
+.rank-item-lista.bloqueado {
+    opacity: .7;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 980px) {
+    .progresso-coluna {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    .devocional-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .devocional-main {
+        width: min(680px, 92%);
+        padding-top: 120px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        height: 80px;
+    }
+
+    .site-header > .brand {
+        height: 56px;
+        padding: 0 10px;
+        font-size: 0;
+    }
+
+    .brand-logo {
+        width: 48px;
+        margin-right: 0;
+    }
+
+    .site-header > nav {
+        height: 56px;
+        gap: 0;
+        padding: 0 8px;
+    }
+
+    .site-header nav a {
+        padding: 7px 5px;
+        font-size: 10px;
+    }
+
+    .devocional-cabecalho {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .palavra-card {
+        padding: 50px 20px 26px;
+        border-radius: 120px 120px 22px 22px / 80px 80px 22px 22px;
+    }
+
+    blockquote {
+        margin-top: 56px;
+    }
+
+    .jornada-destaque {
+        min-height: 250px;
+        margin-top: 24px;
+        padding: 22px 14px 18px;
+    }
+
+    .jornada-destaque .jornada-titulo div strong {
+        font-size: 24px;
+    }
+
+    .jornada-destaque .medidas strong {
+        font-size: 28px;
+    }
+}
