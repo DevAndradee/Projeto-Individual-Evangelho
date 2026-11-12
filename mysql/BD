@@ -1,8 +1,6 @@
+DROP DATABASE IF EXISTS individualEvangelho;
 CREATE DATABASE individualEvangelho;
 USE individualEvangelho;
-
-
-
 
 CREATE TABLE usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
@@ -11,24 +9,23 @@ CREATE TABLE usuario (
 	senha VARCHAR(50)
 );
 
-CREATE TABLE IF NOT EXISTS registro_devocao (
-	id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE registro_devocao (
 	fk_usuario INT NOT NULL,
 	data_conclusao DATE NOT NULL,
-	CONSTRAINT uq_usuario_devocao UNIQUE (fk_usuario, data_conclusao),
+	PRIMARY KEY (fk_usuario, data_conclusao),
 	CONSTRAINT fk_devocao_usuario FOREIGN KEY (fk_usuario)
 		REFERENCES usuario(id)
 		ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS resultado_quiz (
-	id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE resultado_quiz (
+	id INT AUTO_INCREMENT,
 	fk_usuario INT NOT NULL,
 	nome_quiz VARCHAR(100) NOT NULL,
 	nota DECIMAL(4,2) NOT NULL,
 	data_resultado DATETIME DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id, fk_usuario),
 	CONSTRAINT fk_resultado_usuario FOREIGN KEY (fk_usuario)
 		REFERENCES usuario(id)
 		ON DELETE CASCADE
 );
-

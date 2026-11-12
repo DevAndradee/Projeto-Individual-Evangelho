@@ -45,18 +45,18 @@
             </div>
             <div class="campo">
               <span>E-mail</span>
-              <input id="email_input" type="text" placeholder="seu@email.com">
+              <input id="email_input" type="email" placeholder="seu@email.com">
             </div>
             <div class="campo">
               <span>Senha</span>
-              <input id="senha_input" type="password" placeholder="••••••">
+              <input id="senha_input" type="password" placeholder="Mínimo de 8 caracteres">
             </div>
             <div class="campo">
               <span>Confirmar senha</span>
               <input
                 id="confirmacao_senha_input"
                 type="password"
-                placeholder="••••••"
+                placeholder="Repita sua senha"
               >
             </div>
             <button class="botao" onclick="cadastrar()">Cadastrar</button>
@@ -91,14 +91,18 @@
           return false;
         }
 
-        // 3. Validação do E-mail (contém @ e .)
-        if (emailVar.indexOf("@") == -1 || emailVar.indexOf(".com") == -1) {
-          exibirErro("E-mail inválido. Deve conter '@' e '.com'.");
+        if (!/^[^\s@]+@[^\s@]+\.com$/i.test(emailVar)) {
+          exibirErro("E-mail inválido. Use um endereço com '@' e final '.com'.");
           return false;
         }
 
-        if (senhaVar.length < 6) {
-          exibirErro("A senha deve ter pelo menos 6 caracteres.");
+        if (senhaVar.length < 8) {
+          exibirErro("A senha deve ter pelo menos 8 caracteres.");
+          return false;
+        }
+
+        if (senhaVar.length > 50) {
+          exibirErro("A senha deve ter no máximo 50 caracteres.");
           return false;
         }
 
@@ -115,31 +119,31 @@
           body: JSON.stringify({
             nomeServer: nomeVar,
             emailServer: emailVar,
-            senhaServer: senhaVar
+            senhaServer: senhaVar,
+            confirmacaoSenhaServer: confirmacaoSenhaVar
           })
         }).then(function (resposta) {
-          console.log("resposta: ", resposta);
-
-          if (resposta.ok) {
-            cardErro.style.display = "block";
-            cardErro.classList.add("sucesso");
-            mensagem_erro.innerHTML =
-              "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
-
-            setTimeout(() => {
-              window.location = "login.html";
-            }, "2000");
-
-            document.querySelectorAll(".formulario input").forEach(function (campo) {
-              campo.value = "";
+          if (!resposta.ok) {
+            return resposta.text().then(function (mensagem) {
+              throw new Error(mensagem || "Houve um erro ao tentar realizar o cadastro.");
             });
-            // finalizarAguardar();
-          } else {
-            throw "Houve um erro ao tentar realizar o cadastro!";
           }
+
+          cardErro.style.display = "block";
+          cardErro.classList.add("sucesso");
+          mensagem_erro.textContent =
+            "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
+
+          setTimeout(() => {
+            window.location = "login.html";
+          }, "2000");
+
+          document.querySelectorAll(".formulario input").forEach(function (campo) {
+            campo.value = "";
+          });
         }).catch(function (resposta) {
           console.log(`#ERRO: ${resposta}`);
-          // finalizarAguardar();
+          exibirErro(resposta.message || "Não foi possível realizar o cadastro. Tente novamente.");
         });
 
         return false;
@@ -148,7 +152,7 @@
       function exibirErro(mensagem) {
         cardErro.style.display = "block";
         cardErro.classList.remove("sucesso");
-        mensagem_erro.innerHTML = mensagem;
+        mensagem_erro.textContent = mensagem;
         setTimeout(sumirMensagem, 5000);
       }
 

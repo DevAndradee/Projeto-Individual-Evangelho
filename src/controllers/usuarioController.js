@@ -48,39 +48,42 @@ function autenticar(req, res) {
 }
 
 function cadastrar(req, res) {
-    // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var nome = req.body.nomeServer;
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
-  
+    var confirmacaoSenha = req.body.confirmacaoSenhaServer;
 
-    // Faça as validações dos valores
-    if (nome == undefined) {
-        res.status(400).send("Seu nome está undefined!");
-    } else if (email == undefined) {
-        res.status(400).send("Seu email está undefined!");
-    } else if (senha == undefined) {
-        res.status(400).send("Sua senha está undefined!");
-    
-    } else {
-
-        // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
-        usuarioModel.cadastrar(nome, email, senha)
-            .then(
-                function (resultado) {
-                    res.json(resultado);
-                }
-            ).catch(
-                function (erro) {
-                    console.log(erro);
-                    console.log(
-                        "\nHouve um erro ao realizar o cadastro! Erro: ",
-                        erro.sqlMessage
-                    );
-                    res.status(500).json(erro.sqlMessage);
-                }
-            );
+    if (typeof nome !== "string" || nome.trim().length < 3 || nome.trim().length > 50) {
+        return res.status(400).send("O nome deve conter entre 3 e 50 caracteres.");
     }
+
+    if (typeof email !== "string" || email.length > 50 || !/^[^\s@]+@[^\s@]+\.com$/i.test(email.trim())) {
+        return res.status(400).send("E-mail inválido. Use um endereço com '@' e final '.com'.");
+    }
+
+    if (typeof senha !== "string" || senha.length < 8 || senha.length > 50) {
+        return res.status(400).send("A senha deve ter entre 8 e 50 caracteres.");
+    }
+
+    if (typeof confirmacaoSenha !== "string" || senha !== confirmacaoSenha) {
+        return res.status(400).send("A confirmação de senha deve ser igual à senha.");
+    }
+
+    usuarioModel.cadastrar(nome.trim(), email.trim(), senha)
+        .then(
+            function (resultado) {
+                res.json(resultado);
+            }
+        ).catch(
+            function (erro) {
+                console.log(erro);
+                console.log(
+                    "\nHouve um erro ao realizar o cadastro! Erro: ",
+                    erro.sqlMessage
+                );
+                res.status(500).json(erro.sqlMessage);
+            }
+        );
 }
 
 module.exports = {
