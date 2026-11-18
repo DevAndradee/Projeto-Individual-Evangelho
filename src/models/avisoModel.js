@@ -10,11 +10,12 @@ function listar() {
             a.fk_usuario,
             u.id AS idUsuario,
             u.nome,
-            u.email,
-            u.senha
+            l.email
         FROM aviso a
             INNER JOIN usuario u
-                ON a.fk_usuario = u.id;
+                ON a.fk_usuario = u.id
+            INNER JOIN login l
+                ON u.fk_login = l.id;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -30,11 +31,12 @@ function pesquisarDescricao(texto) {
             a.fk_usuario,
             u.id AS idUsuario,
             u.nome,
-            u.email,
-            u.senha
+            l.email
         FROM aviso a
             INNER JOIN usuario u
                 ON a.fk_usuario = u.id
+            INNER JOIN login l
+                ON u.fk_login = l.id
         WHERE a.descricao LIKE '${texto}';
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -51,11 +53,12 @@ function listarPorUsuario(idUsuario) {
             a.fk_usuario,
             u.id AS idUsuario,
             u.nome,
-            u.email,
-            u.senha
+            l.email
         FROM aviso a
             INNER JOIN usuario u
                 ON a.fk_usuario = u.id
+            INNER JOIN login l
+                ON u.fk_login = l.id
         WHERE u.id = ${idUsuario};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);

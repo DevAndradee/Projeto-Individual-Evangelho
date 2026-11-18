@@ -2,11 +2,19 @@ DROP DATABASE IF EXISTS individualEvangelho;
 CREATE DATABASE individualEvangelho;
 USE individualEvangelho;
 
+CREATE TABLE login (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	email VARCHAR(50) NOT NULL UNIQUE,
+	senha VARCHAR(50) NOT NULL
+);
+
 CREATE TABLE usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
-	nome VARCHAR(50),
-	email VARCHAR(50),
-	senha VARCHAR(50)
+	fk_login INT NOT NULL UNIQUE,
+	nome VARCHAR(50) NOT NULL,
+	CONSTRAINT fk_usuario_login FOREIGN KEY (fk_login)
+		REFERENCES login(id)
+		ON DELETE CASCADE
 );
 
 CREATE TABLE registro_devocao (
