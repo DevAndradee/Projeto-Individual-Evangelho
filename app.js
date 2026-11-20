@@ -16,7 +16,6 @@ var HOST_APP = process.env.APP_HOST || "localhost";
 
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
-var avisosRouter = require("./src/routes/avisos");
 var quizRouter = require("./src/routes/quiz");
 var devocionalRouter = require("./src/routes/devocional");
 
@@ -54,7 +53,6 @@ function exigirAutenticacao(req, res, next) {
 
 app.use("/api", indexRouter);
 app.use("/usuarios", usuarioRouter);
-app.use("/avisos", avisosRouter);
 app.use("/quiz", exigirAutenticacao, quizRouter);
 app.use("/devocional", exigirAutenticacao, devocionalRouter);
 

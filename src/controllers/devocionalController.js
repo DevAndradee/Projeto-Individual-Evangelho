@@ -9,50 +9,50 @@ var ranks = [
   { nome: "Mestre da Palavra", minimo: 60 }
 ];
 
-function dataHoje() {
-  var hoje = new Date();
-  var ano = hoje.getFullYear();
-  var mes = String(hoje.getMonth() + 1).padStart(2, "0");
-  var dia = String(hoje.getDate()).padStart(2, "0");
-  return ano + "-" + mes + "-" + dia;
+function obterDataLocalDeHoje() {
+  var dataAtual = new Date();
+  var anoAtual = dataAtual.getFullYear();
+  var mesAtual = String(dataAtual.getMonth() + 1).padStart(2, "0");
+  var diaAtual = String(dataAtual.getDate()).padStart(2, "0");
+  return anoAtual + "-" + mesAtual + "-" + diaAtual;
 }
 
-function calcularSequencias(registros) {
-  var datas = registros.map(function (registro) {
-    var valor = registro.data_conclusao || registro.data;
-    return String(valor).slice(0, 10);
-  }).filter(function (valor, indice, lista) { return lista.indexOf(valor) === indice; });
+function calcularSequenciaDeDevocoes(registrosConcluidos) {
+  var datasConcluidas = registrosConcluidos.map(function (registro) {
+    var dataDoRegistro = registro.data_conclusao || registro.data;
+    return String(dataDoRegistro).slice(0, 10);
+  }).filter(function (data, indice, lista) { return lista.indexOf(data) === indice; });
 
-  var conjunto = {};
-  datas.forEach(function (data) { conjunto[data] = true; });
-  var hoje = dataHoje();
-  var cursor = new Date(hoje + "T00:00:00Z");
-  if (!conjunto[hoje]) cursor.setUTCDate(cursor.getUTCDate() - 1);
-  var atual = 0;
+  var conjuntoDeDatasConcluidas = {};
+  datasConcluidas.forEach(function (data) { conjuntoDeDatasConcluidas[data] = true; });
+  var dataDeHoje = obterDataLocalDeHoje();
+  var dataDaSequencia = new Date(dataDeHoje + "T00:00:00Z");
+  if (!conjuntoDeDatasConcluidas[dataDeHoje]) dataDaSequencia.setUTCDate(dataDaSequencia.getUTCDate() - 1);
+  var sequenciaAtual = 0;
 
-  while (conjunto[cursor.toISOString().slice(0, 10)]) {
-    atual++;
-    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  while (conjuntoDeDatasConcluidas[dataDaSequencia.toISOString().slice(0, 10)]) {
+    sequenciaAtual++;
+    dataDaSequencia.setUTCDate(dataDaSequencia.getUTCDate() - 1);
   }
 
-  var maior = 0;
-  var sequencia = 0;
-  var ordem = datas.slice().sort();
-  var anterior = null;
-  ordem.forEach(function (data) {
-    if (anterior) {
-      var atualData = new Date(data + "T00:00:00Z");
-      var anteriorData = new Date(anterior + "T00:00:00Z");
-      var diferenca = (atualData - anteriorData) / 86400000;
-      sequencia = diferenca === 1 ? sequencia + 1 : 1;
+  var maiorSequencia = 0;
+  var sequenciaEncontrada = 0;
+  var datasEmOrdem = datasConcluidas.slice().sort();
+  var dataAnterior = null;
+  datasEmOrdem.forEach(function (dataAtual) {
+    if (dataAnterior) {
+      var dataAtualEmUtc = new Date(dataAtual + "T00:00:00Z");
+      var dataAnteriorEmUtc = new Date(dataAnterior + "T00:00:00Z");
+      var diferencaEmDias = (dataAtualEmUtc - dataAnteriorEmUtc) / 86400000;
+      sequenciaEncontrada = diferencaEmDias === 1 ? sequenciaEncontrada + 1 : 1;
     } else {
-      sequencia = 1;
+      sequenciaEncontrada = 1;
     }
-    maior = Math.max(maior, sequencia);
-    anterior = data;
+    maiorSequencia = Math.max(maiorSequencia, sequenciaEncontrada);
+    dataAnterior = dataAtual;
   });
 
-  return { atual: atual, maior: maior, total: datas.length };
+  return { atual: sequenciaAtual, maior: maiorSequencia, total: datasConcluidas.length };
 }
 
 function obterRank(total) {
@@ -75,20 +75,20 @@ function validarId(req, res) {
 
 function montarResumo(idUsuario) {
   return devocionalModel.listarRegistros(idUsuario).then(function (registros) {
-    var sequencias = calcularSequencias(registros);
-    var rank = obterRank(sequencias.total);
-    var hoje = dataHoje();
-    var hojeFeito = registros.some(function (registro) {
-      return String(registro.data_conclusao).slice(0, 10) === hoje;
+    var sequenciaDeDevocoes = calcularSequenciaDeDevocoes(registros);
+    var rank = obterRank(sequenciaDeDevocoes.total);
+    var dataDeHoje = obterDataLocalDeHoje();
+    var devocaoConcluidaHoje = registros.some(function (registro) {
+      return String(registro.data_conclusao).slice(0, 10) === dataDeHoje;
     });
-    var progresso = rank.objetivo === rank.minimo ? 100 : Math.round(((sequencias.total - rank.minimo) / (rank.objetivo - rank.minimo)) * 100);
+    var progresso = rank.objetivo === rank.minimo ? 100 : Math.round(((sequenciaDeDevocoes.total - rank.minimo) / (rank.objetivo - rank.minimo)) * 100);
     return {
-      palavra: devocionalModel.buscarMensagemPorData(hoje),
-      data: hoje,
-      hojeFeito: hojeFeito,
-      sequenciaAtual: sequencias.atual,
-      maiorSequencia: sequencias.maior,
-      totalDevocoes: sequencias.total,
+      palavra: devocionalModel.buscarMensagemPorData(dataDeHoje),
+      data: dataDeHoje,
+      hojeFeito: devocaoConcluidaHoje,
+      sequenciaAtual: sequenciaDeDevocoes.atual,
+      maiorSequencia: sequenciaDeDevocoes.maior,
+      totalDevocoes: sequenciaDeDevocoes.total,
       rank: rank.rank,
       proximoRank: rank.proximo,
       progressoRank: Math.max(0, Math.min(100, progresso)),
@@ -108,7 +108,7 @@ function buscarResumoHoje(req, res) {
 function concluirDevocional(req, res) {
   var idUsuario = validarId(req, res);
   if (!idUsuario) return;
-  devocionalModel.concluir(idUsuario, dataHoje())
+  devocionalModel.concluirDevocao(idUsuario, obterDataLocalDeHoje())
     .then(function () { return montarResumo(idUsuario); })
     .then(function (resumo) { res.status(201).json(resumo); })
     .catch(function (erro) { console.error(erro); res.status(500).json({ mensagem: "Não foi possível registrar a devoção." }); });

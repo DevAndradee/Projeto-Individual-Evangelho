@@ -13,12 +13,13 @@ var mensagens = [
   { titulo: "Semeando paz", versiculo: "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.", referencia: "Mateus 5:9", reflexao: "A paz começa em decisões simples: ouvir antes de responder, perdoar, e procurar reconciliar.", oracao: "Deus, faz de mim instrumento da tua paz hoje." }
 ];
 
-function buscarMensagemPorData(dataIso) {
-  var inicio = new Date("2026-01-01T00:00:00Z");
-  var atual = new Date(dataIso + "T00:00:00Z");
-  var dias = Math.floor((atual - inicio) / 86400000);
-  var indice = ((dias % mensagens.length) + mensagens.length) % mensagens.length;
-  return mensagens[indice];
+function buscarMensagemPorData(dataDaDevocao) {
+  var dataInicialDoCiclo = new Date("2026-01-01T00:00:00Z");
+  var dataAtualDaDevocao = new Date(dataDaDevocao + "T00:00:00Z");
+  var milissegundosPorDia = 86400000;
+  var diasDesdeInicioDoCiclo = Math.floor((dataAtualDaDevocao - dataInicialDoCiclo) / milissegundosPorDia);
+  var indiceDaMensagem = ((diasDesdeInicioDoCiclo % mensagens.length) + mensagens.length) % mensagens.length;
+  return mensagens[indiceDaMensagem];
 }
 
 function listarRegistros(idUsuario) {
@@ -26,8 +27,9 @@ function listarRegistros(idUsuario) {
   return database.executar(instrucaoSql);
 }
 
-function concluir(idUsuario, dataIso) {
-  var instrucaoSql = "INSERT IGNORE INTO registro_devocao (fk_usuario, data_conclusao) VALUES (" + Number(idUsuario) + ", '" + String(dataIso).replace(/'/g, "''") + "')";
+function concluirDevocao(idUsuario, dataDaConclusao) {
+  var dataSegura = String(dataDaConclusao).replace(/'/g, "''");
+  var instrucaoSql = "INSERT IGNORE INTO registro_devocao (fk_usuario, data_conclusao) VALUES (" + Number(idUsuario) + ", '" + dataSegura + "')";
   return database.executar(instrucaoSql);
 }
 
@@ -36,4 +38,4 @@ function listarHistorico(idUsuario) {
   return database.executar(instrucaoSql);
 }
 
-module.exports = { buscarMensagemPorData, listarRegistros, concluir, listarHistorico };
+module.exports = { buscarMensagemPorData, listarRegistros, concluirDevocao, listarHistorico };
