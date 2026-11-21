@@ -17,6 +17,30 @@ function obterDataLocalDeHoje() {
   return anoAtual + "-" + mesAtual + "-" + diaAtual;
 }
 
+function calcularResumoMensal(registros, dataDeHoje) {
+  var inicioMes = dataDeHoje.slice(0, 7);
+  var datasConcluidasNoMes = registros.map(function (registro) {
+    var dataDoRegistro = registro.data_conclusao || registro.data;
+    return String(dataDoRegistro).slice(0, 10);
+  }).filter(function (data, indice, lista) {
+    return data.slice(0, 7) === inicioMes && data <= dataDeHoje && lista.indexOf(data) === indice;
+  });
+  var hojeFeito = datasConcluidasNoMes.indexOf(dataDeHoje) !== -1;
+  var diaDoMes = Number(dataDeHoje.slice(8, 10));
+  var diasConsideradosNoMes = Math.max(0, diaDoMes - (hojeFeito ? 0 : 1));
+  var diasFaltadosNoMes = Math.max(0, diasConsideradosNoMes - datasConcluidasNoMes.length);
+
+  return {
+    hojeFeito: hojeFeito,
+    devocoesNoMes: datasConcluidasNoMes.length,
+    diasFaltadosNoMes: diasFaltadosNoMes,
+    diasConsideradosNoMes: diasConsideradosNoMes,
+    taxaConclusaoNoMes: diasConsideradosNoMes
+      ? Math.round((datasConcluidasNoMes.length / diasConsideradosNoMes) * 100)
+      : 0
+  };
+}
+
 function calcularSequenciaDeDevocoes(registrosConcluidos) {
   var datasConcluidas = registrosConcluidos.map(function (registro) {
     var dataDoRegistro = registro.data_conclusao || registro.data;
@@ -78,17 +102,19 @@ function montarResumo(idUsuario) {
     var sequenciaDeDevocoes = calcularSequenciaDeDevocoes(registros);
     var rank = obterRank(sequenciaDeDevocoes.total);
     var dataDeHoje = obterDataLocalDeHoje();
-    var devocaoConcluidaHoje = registros.some(function (registro) {
-      return String(registro.data_conclusao).slice(0, 10) === dataDeHoje;
-    });
+    var resumoMensal = calcularResumoMensal(registros, dataDeHoje);
     var progresso = rank.objetivo === rank.minimo ? 100 : Math.round(((sequenciaDeDevocoes.total - rank.minimo) / (rank.objetivo - rank.minimo)) * 100);
     return {
       palavra: devocionalModel.buscarMensagemPorData(dataDeHoje),
       data: dataDeHoje,
-      hojeFeito: devocaoConcluidaHoje,
+      hojeFeito: resumoMensal.hojeFeito,
       sequenciaAtual: sequenciaDeDevocoes.atual,
       maiorSequencia: sequenciaDeDevocoes.maior,
       totalDevocoes: sequenciaDeDevocoes.total,
+      devocoesNoMes: resumoMensal.devocoesNoMes,
+      diasFaltadosNoMes: resumoMensal.diasFaltadosNoMes,
+      diasConsideradosNoMes: resumoMensal.diasConsideradosNoMes,
+      taxaConclusaoNoMes: resumoMensal.taxaConclusaoNoMes,
       rank: rank.rank,
       proximoRank: rank.proximo,
       progressoRank: Math.max(0, Math.min(100, progresso)),
