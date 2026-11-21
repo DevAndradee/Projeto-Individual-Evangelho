@@ -37,6 +37,31 @@
     text-transform: uppercase;
 }
 
+.botao-painel-devocao {
+    display: block;
+    width: 100%;
+    padding: 11px 18px;
+    margin-top: 8px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 999px;
+    background: rgba(255, 252, 244, .9);
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .2s var(--ease), border-color .2s;
+}
+
+.botao-painel-devocao:hover {
+    border-color: var(--gold);
+    background: #f7edda;
+}
+
+.botao-painel-devocao:focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 2px;
+}
+
 .devocional-grid {
     display: grid;
     grid-template-columns: minmax(560px, 1fr) minmax(360px, 420px);
@@ -181,183 +206,6 @@ blockquote {
 .progresso-card {
     padding: 26px 24px;
     border-radius: 22px 22px 16px 16px;
-}
-
-.jornada-card {
-    min-height: 220px;
-    padding: 24px 20px 20px;
-    border-color: #d7c79f;
-    background: linear-gradient(145deg, rgba(255, 252, 244, .98), rgba(248, 242, 224, .96));
-}
-
-.jornada-destaque {
-    width: 100%;
-    min-height: 280px;
-    margin-top: 34px;
-    padding: 30px 30px 26px;
-    border-width: 1px;
-    border-radius: 24px 24px 16px 16px;
-}
-
-.jornada-destaque .jornada-titulo div strong {
-    font-size: clamp(28px, 3vw, 38px);
-}
-
-.jornada-destaque .medidas {
-    margin-top: 26px;
-}
-
-.jornada-destaque .medidas div {
-    padding: 22px 8px 18px;
-}
-
-.jornada-destaque .medidas strong {
-    font-size: 36px;
-}
-
-.jornada-destaque .medidas span {
-    font-size: 12px;
-}
-
-.jornada-destaque .rank-progress {
-    margin-top: 24px;
-}
-
-.jornada-destaque .barra {
-    height: 12px;
-}
-
-.jornada-titulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.jornada-titulo div span {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.jornada-titulo div strong {
-    display: block;
-    margin-top: 3px;
-    color: var(--gold-deep);
-    font-family: var(--serif);
-    font-size: clamp(21px, 2vw, 26px);
-    line-height: 1.05;
-}
-
-.jornada-titulo div strong small {
-    display: block;
-    margin-bottom: 4px;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-}
-
-.jornada-titulo div strong span {
-    display: block;
-    color: var(--gold-deep);
-    font-size: inherit;
-}
-
-/* medalhão com cruz */
-.jornada-icone {
-    position: relative;
-    display: grid;
-    width: 54px;
-    height: 54px;
-    flex: 0 0 54px;
-    place-items: center;
-    border: 3px solid rgba(255, 250, 240, .8);
-    border-radius: 50%;
-    background: linear-gradient(135deg, #d9b765, #a67f3c);
-    box-shadow: 0 8px 18px rgba(112, 85, 44, .28), 0 0 0 5px rgba(201, 162, 79, .18);
-}
-
-.jornada-icone::before {
-    position: absolute;
-    width: 3px;
-    height: 22px;
-    border-radius: 2px;
-    background: #fff;
-    content: "";
-}
-
-.jornada-icone::after {
-    position: absolute;
-    width: 13px;
-    height: 3px;
-    margin-top: -5px;
-    border-radius: 2px;
-    background: #fff;
-    content: "";
-}
-
-.medidas {
-    display: flex;
-    margin-top: 18px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.medidas div {
-    flex: 1;
-    min-width: 0;
-    padding: 14px 4px 12px;
-    text-align: center;
-}
-
-.medidas div + div {
-    border-left: 1px solid var(--line);
-}
-
-.medidas strong {
-    display: block;
-    color: var(--gold-deep);
-    font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1;
-}
-
-.medidas span {
-    display: block;
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.2;
-}
-
-.rank-progress {
-    margin-top: 18px;
-}
-
-.rank-progress-top {
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.barra {
-    height: 10px;
-    margin-top: 8px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #ebe3cf;
-    box-shadow: inset 0 1px 3px rgba(75, 60, 33, .15);
-}
-
-.barra span {
-    display: block;
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #9c7c43, #e0bd6c);
-    transition: width .6s var(--ease);
 }
 
 /* ---------- Histórico ---------- */
@@ -536,17 +384,4 @@ blockquote {
         margin-top: 56px;
     }
 
-    .jornada-destaque {
-        min-height: 250px;
-        margin-top: 24px;
-        padding: 22px 14px 18px;
-    }
-
-    .jornada-destaque .jornada-titulo div strong {
-        font-size: 24px;
-    }
-
-    .jornada-destaque .medidas strong {
-        font-size: 28px;
-    }
 }
