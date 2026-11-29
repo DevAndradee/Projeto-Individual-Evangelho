@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Projeto | Painel de devoção</title>
+    <link rel="stylesheet" href="styleDash.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a href="index.html" class="logo">
+          <img
+            class="brand-logo"
+            src="imagemVideo/emblema-fe-transparente.png"
+            alt=""
+          >
+          Meu Projeto
+        </a>
+        <nav>
+          <a href="./paginadeEntrada.html">Início</a>
+          <a href="./devocional.html">Devoção</a>
+          <a href="./geralquiz.html">Questionários</a>
+          <a href="/usuarios/sair" onclick="sessionStorage.clear()">Sair</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="titulo-dashboard">
+        <h1>Painel de acompanhamento</h1>
+        <p>Acompanhe seu progresso na devoção e seus resultados nos questionários.</p>
+      </section>
+      <nav class="dashboard-tabs" aria-label="Seções do painel">
+        <a class="dashboard-tab is-active" aria-current="page" href="dashboardDevocional.html">Devoção</a>
+        <a class="dashboard-tab" href="dashboard-.html">Questionários</a>
+      </nav>
+
+      <section id="painelDevocao" class="dashboard-panel" aria-label="Indicadores da devoção">
+        <section class="devocao-dashboard" aria-labelledby="tituloResumoDevocao">
+          <div class="devocao-dashboard-header">
+            <div>
+              <span class="devocao-eyebrow">SUA JORNADA</span>
+              <h2 id="tituloResumoDevocao">Resumo da devoção</h2>
+              <p id="mesResumoDevocao">Carregando seu progresso...</p>
+            </div>
+            <div class="devocao-rank">
+              <span>Rank atual</span>
+              <strong id="rankDevocao">—</strong>
+            </div>
+          </div>
+
+          <div class="devocao-stat-grid" aria-live="polite">
+            <article class="devocao-stat">
+              <span>Sequência atual</span>
+              <strong id="sequenciaAtual">—</strong>
+              <small>dias seguidos</small>
+            </article>
+            <article class="devocao-stat">
+              <span>Concluídas no mês</span>
+              <strong id="devocoesNoMes">—</strong>
+              <small>devoções registradas</small>
+            </article>
+            <article class="devocao-stat">
+              <span>Dias faltados</span>
+              <strong id="diasFaltadosNoMes">—</strong>
+              <small>até ontem</small>
+            </article>
+            <article class="devocao-stat">
+              <span>Melhor sequência</span>
+              <strong id="maiorSequencia">—</strong>
+              <small>dias seguidos</small>
+            </article>
+          </div>
+
+          <div class="devocao-consistencia">
+            <div class="devocao-consistencia-label">
+              <span>Constância neste mês</span>
+              <strong id="taxaConclusaoNoMes">—%</strong>
+            </div>
+            <div
+              class="devocao-progress"
+              role="progressbar"
+              aria-label="Constância da devoção neste mês"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span id="barraConclusaoNoMes"></span>
+            </div>
+            <p id="mensagemResumoDevocao" role="status">Carregando dados da devoção...</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      async function carregarPainelDevocao() {
+        const mesDoResumo = document.getElementById("mesResumoDevocao");
+        const mensagemDevocao = document.getElementById("mensagemResumoDevocao");
+
+        try {
+          // O servidor já calcula a sequência, o rank e os números do mês.
+          const resposta = await fetch("/devocional/hoje");
+          if (!resposta.ok) {
+            throw new Error("Falha ao buscar o resumo da devoção.");
+          }
+          const resumoDevocao = await resposta.json();
+
+          document.getElementById("sequenciaAtual").textContent = resumoDevocao.sequenciaAtual;
+          document.getElementById("devocoesNoMes").textContent = resumoDevocao.devocoesNoMes;
+          document.getElementById("diasFaltadosNoMes").textContent = resumoDevocao.diasFaltadosNoMes;
+          document.getElementById("maiorSequencia").textContent = resumoDevocao.maiorSequencia;
+          document.getElementById("rankDevocao").textContent = resumoDevocao.rank;
+
+          const porcentagemDoMes = resumoDevocao.taxaConclusaoNoMes;
+          document.getElementById("taxaConclusaoNoMes").textContent = porcentagemDoMes + "%";
+          document.getElementById("barraConclusaoNoMes").style.width = porcentagemDoMes + "%";
+          document.querySelector(".devocao-progress").setAttribute("aria-valuenow", porcentagemDoMes);
+
+          const dataDoResumo = new Date(resumoDevocao.data + "T00:00:00");
+          mesDoResumo.textContent = dataDoResumo.toLocaleDateString("pt-BR", {
+            month: "long",
+            year: "numeric"
+          });
+
+          if (resumoDevocao.hojeFeito) {
+            mensagemDevocao.textContent = "Sua devoção de hoje já foi concluída. Parabéns por manter sua jornada!";
+          } else {
+            mensagemDevocao.textContent = "Conclua a devoção de hoje para manter sua sequência.";
+          }
+        } catch (erro) {
+          console.error("Erro no painel de devoção:", erro);
+          mesDoResumo.textContent = "Progresso indisponível";
+          mensagemDevocao.textContent = "Não foi possível carregar os dados da devoção.";
+        }
+      }
+
+      carregarPainelDevocao();
+    </script>
+  </body>
+</html>

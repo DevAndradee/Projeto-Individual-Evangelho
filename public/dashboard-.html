@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Projeto | Painel de questionários</title>
+    <link rel="stylesheet" href="styleDash.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a href="index.html" class="logo">
+          <img
+            class="brand-logo"
+            src="imagemVideo/emblema-fe-transparente.png"
+            alt=""
+          >
+          Meu Projeto
+        </a>
+        <nav>
+          <a href="./paginadeEntrada.html">Início</a>
+          <a href="./devocional.html">Devoção</a>
+          <a href="./geralquiz.html">Questionários</a>
+          <a href="/usuarios/sair" onclick="sessionStorage.clear()">Sair</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="titulo-dashboard">
+        <h1>Painel de acompanhamento</h1>
+        <p>Acompanhe seu progresso na devoção e seus resultados nos questionários.</p>
+      </section>
+      <nav class="dashboard-tabs" aria-label="Seções do painel">
+        <a class="dashboard-tab" href="dashboardDevocional.html">Devoção</a>
+        <a class="dashboard-tab is-active" aria-current="page" href="dashboard-.html">Questionários</a>
+      </nav>
+
+      <section id="painelQuestionarios" class="dashboard-panel" aria-label="Resultados dos questionários">
+        <section class="quiz-summary" aria-labelledby="tituloResultadosQuiz">
+          <div class="quiz-summary-header">
+            <span class="devocao-eyebrow">SEUS RESULTADOS</span>
+            <h2 id="tituloResultadosQuiz">Questionários</h2>
+            <p id="quantidadeQuizzesFeitos">Carregando seus resultados...</p>
+          </div>
+          <div class="quiz-kpi-grid" aria-label="Resumo das notas">
+            <article class="quiz-kpi">
+              <span>Maior nota</span>
+              <strong id="maiorNotaQuiz">—</strong>
+            </article>
+            <article class="quiz-kpi">
+              <span>Menor nota</span>
+              <strong id="menorNotaQuiz">—</strong>
+            </article>
+          </div>
+          <p id="mensagemResultadosQuiz" class="mensagem-dashboard" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="div_grafico" class="grafico" aria-labelledby="tituloGrafico">
+          <h2 id="tituloGrafico">Melhores notas por questionário</h2>
+          <div class="grafico-area">
+            <canvas id="graficoNotasQuiz"></canvas>
+          </div>
+          <p id="graficoVazio" class="grafico-vazio" role="status"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      function carregarPainelQuizzes() {
+        fetch("/quiz/maiorNota")
+          .then(function (resposta) {
+            if (!resposta.ok) {
+              throw new Error("Falha ao buscar as notas.");
+            }
+            return resposta.json();
+          })
+          .then(function (dados) {
+            mostrarResultados(dados);
+          })
+          .catch(function (erro) {
+            console.error("Erro ao carregar as notas:", erro);
+            document.getElementById("quantidadeQuizzesFeitos").textContent = "Resultados indisponíveis";
+            document.getElementById("mensagemResultadosQuiz").textContent = "Não foi possível carregar suas notas.";
+            document.getElementById("graficoVazio").textContent = "Não foi possível carregar o gráfico.";
+          });
+      }
+
+      function mostrarResultados(dados) {
+        const nomesDosQuizzes = [];
+        const notasDosQuizzes = []; // Vetor de notas usado no gráfico.
+
+        for (let posicao = 0; posicao < dados.length; posicao++) {
+          const resultado = dados[posicao];
+          // O servidor chama de maiorNota a melhor tentativa deste quiz.
+          const notaDoQuiz = Number(resultado.maiorNota);
+          if (!Number.isFinite(notaDoQuiz) || notaDoQuiz < 0 || notaDoQuiz > 10) {
+            throw new Error("O servidor retornou uma nota inválida.");
+          }
+          nomesDosQuizzes.push(resultado.nome_quiz);
+          notasDosQuizzes.push(notaDoQuiz);
+        }
+
+        const totalQuizzesFeitos = notasDosQuizzes.length;
+        document.getElementById("quantidadeQuizzesFeitos").textContent = "Questionários feitos: " + totalQuizzesFeitos;
+        if (totalQuizzesFeitos === 0) {
+          document.getElementById("mensagemResultadosQuiz").textContent = "Você ainda não tem resultados de questionários.";
+          document.getElementById("graficoVazio").textContent = "Faça um questionário para ver suas notas aqui.";
+          return;
+        }
+
+        let maiorNotaDoPainel = notasDosQuizzes[0];
+        let menorNotaDoPainel = notasDosQuizzes[0];
+
+        for (let posicao = 1; posicao < notasDosQuizzes.length; posicao++) {
+          const notaDoQuiz = notasDosQuizzes[posicao];
+          if (notaDoQuiz > maiorNotaDoPainel) {
+            maiorNotaDoPainel = notaDoQuiz;
+          }
+          if (notaDoQuiz < menorNotaDoPainel) {
+            menorNotaDoPainel = notaDoQuiz;
+          }
+        }
+
+        document.getElementById("maiorNotaQuiz").textContent = maiorNotaDoPainel.toFixed(1);
+        document.getElementById("menorNotaQuiz").textContent = menorNotaDoPainel.toFixed(1);
+        desenharGraficoDeNotas(nomesDosQuizzes, notasDosQuizzes);
+      }
+
+      function desenharGraficoDeNotas(nomesDosQuizzes, notasDosQuizzes) {
+        const canvasGrafico = document.getElementById("graficoNotasQuiz");
+        new Chart(canvasGrafico, {
+          type: "bar",
+          data: {
+            labels: nomesDosQuizzes,
+            datasets: [{
+              label: "Maior nota",
+              data: notasDosQuizzes,
+              backgroundColor: ["#8a6935", "#c9a24f", "#e0b960"],
+              borderColor: "#4b3c21",
+              borderWidth: 1,
+              borderRadius: 8,
+              maxBarThickness: 90
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 10,
+                ticks: { stepSize: 1 },
+                grid: { color: "#e6d9b8" }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      carregarPainelQuizzes();
+    </script>
+  </body>
+</html>

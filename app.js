@@ -34,7 +34,7 @@ app.use(session({
     }
 }));
 
-var paginasPrivadas = /^\/(?:paginadeEntrada|devocional|dashboard|geralquiz|quiz(?:-[^.]+)?)\.html$/i;
+var paginasPrivadas = /^\/(?:paginadeEntrada|devocional|dashboardDevocional|dashboard-|geralquiz|quiz(?:-[^.]+)?)\.html$/i;
 app.use(function (req, res, next) {
     if (paginasPrivadas.test(req.path) && !req.session.usuario) {
         return res.redirect("/login.html");
