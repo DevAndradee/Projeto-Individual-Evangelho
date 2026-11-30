@@ -6,7 +6,7 @@ function salvarResultado(idUsuario, nomeQuiz, nota) {
 }
 
 function buscarMelhoresResultados(idUsuario) {
-    var instrucaoSql = `SELECT nome_quiz, MAX(nota) AS maiorNota FROM resultado_quiz WHERE fk_usuario = ${Number(idUsuario)} GROUP BY nome_quiz;`;
+    var instrucaoSql = `SELECT nome_quiz, MIN(nota) AS menorNota, MAX(nota) AS maiorNota FROM resultado_quiz WHERE fk_usuario = ${Number(idUsuario)} GROUP BY nome_quiz;`;
     return database.executar(instrucaoSql);
 }
 

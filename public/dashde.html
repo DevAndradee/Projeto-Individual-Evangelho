@@ -66,11 +66,6 @@
               <small>devoções registradas</small>
             </article>
             <article class="devocao-stat">
-              <span>Dias faltados</span>
-              <strong id="diasFaltadosNoMes">—</strong>
-              <small>até ontem</small>
-            </article>
-            <article class="devocao-stat">
               <span>Melhor sequência</span>
               <strong id="maiorSequencia">—</strong>
               <small>dias seguidos</small>
@@ -78,20 +73,6 @@
           </div>
 
           <div class="devocao-consistencia">
-            <div class="devocao-consistencia-label">
-              <span>Constância neste mês</span>
-              <strong id="taxaConclusaoNoMes">—%</strong>
-            </div>
-            <div
-              class="devocao-progress"
-              role="progressbar"
-              aria-label="Constância da devoção neste mês"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-            >
-              <span id="barraConclusaoNoMes"></span>
-            </div>
             <p id="mensagemResumoDevocao" role="status">Carregando dados da devoção...</p>
           </div>
         </section>
@@ -110,18 +91,25 @@
           const mesDoResumo = document.getElementById("mesResumoDevocao");
           const mensagemDevocao = document.getElementById("mensagemResumoDevocao");
 
-          document.getElementById("sequenciaAtual").textContent = dados.sequenciaAtual;
-          document.getElementById("devocoesNoMes").textContent = dados.devocoesNoMes;
-          document.getElementById("diasFaltadosNoMes").textContent = dados.diasFaltadosNoMes;
-          document.getElementById("maiorSequencia").textContent = dados.maiorSequencia;
-          document.getElementById("rankDevocao").textContent = dados.rank;
-
-          const porcentagemDoMes = dados.taxaConclusaoNoMes;
-          document.getElementById("taxaConclusaoNoMes").textContent = porcentagemDoMes + "%";
-          document.getElementById("barraConclusaoNoMes").style.width = porcentagemDoMes + "%";
-          document.querySelector(".devocao-progress").setAttribute("aria-valuenow", porcentagemDoMes);
-
+          const indicadores = ["sequenciaAtual", "devocoesNoMes", "maiorSequencia"];
+          const valores = indicadores.map(function (id) {
+            const valor = Number(dados[id]);
+            if (dados[id] == null || dados[id] === "" || !Number.isInteger(valor) || valor < 0) {
+              throw new Error("O servidor retornou um indicador inválido.");
+            }
+            return valor;
+          });
           const dataDoResumo = new Date(dados.data + "T00:00:00");
+          if (typeof dados.rank !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dados.data) ||
+              dataDoResumo.getFullYear() !== Number(dados.data.slice(0, 4)) ||
+              dataDoResumo.getMonth() + 1 !== Number(dados.data.slice(5, 7)) ||
+              dataDoResumo.getDate() !== Number(dados.data.slice(8, 10))) {
+            throw new Error("O servidor retornou um resumo inválido.");
+          }
+          indicadores.forEach(function (id, indice) {
+            document.getElementById(id).textContent = valores[indice];
+          });
+          document.getElementById("rankDevocao").textContent = dados.rank;
           mesDoResumo.textContent = dataDoResumo.toLocaleDateString("pt-BR", {
             month: "long",
             year: "numeric"

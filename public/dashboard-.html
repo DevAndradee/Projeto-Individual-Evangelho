@@ -85,6 +85,8 @@
           })
           .catch(function (erro) {
             console.error("Erro ao carregar as notas:", erro);
+            document.getElementById("maiorNotaQuiz").textContent = "—";
+            document.getElementById("menorNotaQuiz").textContent = "—";
             document.getElementById("quantidadeQuizzesFeitos").textContent = "Resultados indisponíveis";
             document.getElementById("mensagemResultadosQuiz").textContent = "Não foi possível carregar suas notas.";
             document.getElementById("graficoVazio").textContent = "Não foi possível carregar o gráfico.";
@@ -93,15 +95,22 @@
 
       function mostrarResultados(dados) {
         const nomesDosQuizzes = [];
-        const notasDosQuizzes = []; // Vetor de notas usado no gráfico.
+        const notasDosQuizzes = []; 
+        let menorNotaDoPainel = Infinity;
 
         for (let posicao = 0; posicao < dados.length; posicao++) {
           const resultado = dados[posicao];
-          // O servidor chama de maiorNota a melhor tentativa deste quiz.
+          
           const notaDoQuiz = Number(resultado.maiorNota);
-          if (!Number.isFinite(notaDoQuiz) || notaDoQuiz < 0 || notaDoQuiz > 10) {
+          const menorNotaDoQuiz = Number(resultado.menorNota);
+          if ([resultado.maiorNota, resultado.menorNota].some(function (nota) {
+            return nota == null || nota === "";
+          }) || ![notaDoQuiz, menorNotaDoQuiz].every(function (nota) {
+            return Number.isFinite(nota) && nota >= 0 && nota <= 10;
+          })) {
             throw new Error("O servidor retornou uma nota inválida.");
           }
+          menorNotaDoPainel = Math.min(menorNotaDoPainel, menorNotaDoQuiz);
           nomesDosQuizzes.push(resultado.nome_quiz);
           notasDosQuizzes.push(notaDoQuiz);
         }
@@ -115,15 +124,11 @@
         }
 
         let maiorNotaDoPainel = notasDosQuizzes[0];
-        let menorNotaDoPainel = notasDosQuizzes[0];
 
         for (let posicao = 1; posicao < notasDosQuizzes.length; posicao++) {
           const notaDoQuiz = notasDosQuizzes[posicao];
           if (notaDoQuiz > maiorNotaDoPainel) {
             maiorNotaDoPainel = notaDoQuiz;
-          }
-          if (notaDoQuiz < menorNotaDoPainel) {
-            menorNotaDoPainel = notaDoQuiz;
           }
         }
 

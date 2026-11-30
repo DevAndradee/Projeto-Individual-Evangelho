@@ -23,7 +23,7 @@ function buscarMensagemPorData(dataDaDevocao) {
 }
 
 function listarRegistros(idUsuario) {
-  var instrucaoSql = "SELECT data_conclusao FROM registro_devocao WHERE fk_usuario = " + Number(idUsuario) + " ORDER BY data_conclusao DESC";
+  var instrucaoSql = "SELECT DATE_FORMAT(data_conclusao, '%Y-%m-%d') AS data_conclusao FROM registro_devocao WHERE fk_usuario = " + Number(idUsuario) + " ORDER BY data_conclusao DESC";
   return database.executar(instrucaoSql);
 }
 
@@ -34,7 +34,7 @@ function concluirDevocao(idUsuario, dataDaConclusao) {
 }
 
 function listarHistorico(idUsuario) {
-  var instrucaoSql = "SELECT data_conclusao AS data FROM registro_devocao WHERE fk_usuario = " + Number(idUsuario) + " ORDER BY data_conclusao DESC LIMIT 30";
+  var instrucaoSql = "SELECT DATE_FORMAT(data_conclusao, '%Y-%m-%d') AS data FROM registro_devocao WHERE fk_usuario = " + Number(idUsuario) + " ORDER BY data_conclusao DESC LIMIT 30";
   return database.executar(instrucaoSql);
 }
 

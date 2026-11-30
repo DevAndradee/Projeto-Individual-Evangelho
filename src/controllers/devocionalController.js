@@ -26,18 +26,10 @@ function calcularResumoMensal(registros, dataDeHoje) {
     return data.slice(0, 7) === inicioMes && data <= dataDeHoje && lista.indexOf(data) === indice;
   });
   var hojeFeito = datasConcluidasNoMes.indexOf(dataDeHoje) !== -1;
-  var diaDoMes = Number(dataDeHoje.slice(8, 10));
-  var diasConsideradosNoMes = Math.max(0, diaDoMes - (hojeFeito ? 0 : 1));
-  var diasFaltadosNoMes = Math.max(0, diasConsideradosNoMes - datasConcluidasNoMes.length);
 
   return {
     hojeFeito: hojeFeito,
-    devocoesNoMes: datasConcluidasNoMes.length,
-    diasFaltadosNoMes: diasFaltadosNoMes,
-    diasConsideradosNoMes: diasConsideradosNoMes,
-    taxaConclusaoNoMes: diasConsideradosNoMes
-      ? Math.round((datasConcluidasNoMes.length / diasConsideradosNoMes) * 100)
-      : 0
+    devocoesNoMes: datasConcluidasNoMes.length
   };
 }
 
@@ -49,14 +41,19 @@ function calcularSequenciaDeDevocoes(registrosConcluidos) {
 
   var conjuntoDeDatasConcluidas = {};
   datasConcluidas.forEach(function (data) { conjuntoDeDatasConcluidas[data] = true; });
+  
   var dataDeHoje = obterDataLocalDeHoje();
-  var dataDaSequencia = new Date(dataDeHoje + "T00:00:00Z");
-  if (!conjuntoDeDatasConcluidas[dataDeHoje]) dataDaSequencia.setUTCDate(dataDaSequencia.getUTCDate() - 1);
+  function formatarDataLocal(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var dataDaSequencia = new Date(dataDeHoje + "T00:00:00");
+  if (!conjuntoDeDatasConcluidas[dataDeHoje]) dataDaSequencia.setDate(dataDaSequencia.getDate() - 1);
   var sequenciaAtual = 0;
 
-  while (conjuntoDeDatasConcluidas[dataDaSequencia.toISOString().slice(0, 10)]) {
+  while (conjuntoDeDatasConcluidas[formatarDataLocal(dataDaSequencia)]) {
     sequenciaAtual++;
-    dataDaSequencia.setUTCDate(dataDaSequencia.getUTCDate() - 1);
+    dataDaSequencia.setDate(dataDaSequencia.getDate() - 1);
   }
 
   var maiorSequencia = 0;
@@ -65,9 +62,9 @@ function calcularSequenciaDeDevocoes(registrosConcluidos) {
   var dataAnterior = null;
   datasEmOrdem.forEach(function (dataAtual) {
     if (dataAnterior) {
-      var dataAtualEmUtc = new Date(dataAtual + "T00:00:00Z");
-      var dataAnteriorEmUtc = new Date(dataAnterior + "T00:00:00Z");
-      var diferencaEmDias = (dataAtualEmUtc - dataAnteriorEmUtc) / 86400000;
+      var dataAtualLocal = new Date(dataAtual + "T00:00:00");
+      var dataAnteriorLocal = new Date(dataAnterior + "T00:00:00");
+      var diferencaEmDias = Math.round((dataAtualLocal - dataAnteriorLocal) / 86400000);
       sequenciaEncontrada = diferencaEmDias === 1 ? sequenciaEncontrada + 1 : 1;
     } else {
       sequenciaEncontrada = 1;
@@ -112,9 +109,6 @@ function montarResumo(idUsuario) {
       maiorSequencia: sequenciaDeDevocoes.maior,
       totalDevocoes: sequenciaDeDevocoes.total,
       devocoesNoMes: resumoMensal.devocoesNoMes,
-      diasFaltadosNoMes: resumoMensal.diasFaltadosNoMes,
-      diasConsideradosNoMes: resumoMensal.diasConsideradosNoMes,
-      taxaConclusaoNoMes: resumoMensal.taxaConclusaoNoMes,
       rank: rank.rank,
       proximoRank: rank.proximo,
       progressoRank: Math.max(0, Math.min(100, progresso)),

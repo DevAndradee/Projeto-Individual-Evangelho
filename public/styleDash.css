@@ -249,7 +249,7 @@ body > header {
 .devocao-stat-grid {
     display: grid;
     margin: 22px 0 18px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
@@ -346,37 +346,6 @@ body > header {
     border: 1px solid rgba(230, 217, 184, .7);
     border-radius: 15px;
     background: #f7f0df;
-}
-
-.devocao-consistencia-label {
-    display: flex;
-    margin-bottom: 10px;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--brown);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.devocao-consistencia-label strong {
-    font-family: var(--serif);
-    font-size: 17px;
-}
-
-.devocao-progress {
-    height: 8px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #e5d8bb;
-}
-
-.devocao-progress span {
-    display: block;
-    width: 0;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold));
-    transition: width .45s var(--ease);
 }
 
 .devocao-consistencia > p {
