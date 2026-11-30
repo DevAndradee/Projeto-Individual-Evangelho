@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Projeto | Painel de devoção</title>
+    <title>Meu Projeto | Painel de devo&ccedil;&atilde;o</title>
     <link rel="stylesheet" href="styleDash.css">
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
@@ -36,7 +36,7 @@
         <p>Acompanhe seu progresso na devoção e seus resultados nos questionários.</p>
       </section>
       <nav class="dashboard-tabs" aria-label="Seções do painel">
-        <a class="dashboard-tab is-active" aria-current="page" href="dashboardDevocional.html">Devoção</a>
+        <a class="dashboard-tab is-active" aria-current="page" href="dashde.html">Devoção</a>
         <a class="dashboard-tab" href="dashboard-.html">Questionários</a>
       </nav>
 
@@ -99,48 +99,45 @@
     </main>
 
     <script>
-      async function carregarPainelDevocao() {
-        const mesDoResumo = document.getElementById("mesResumoDevocao");
-        const mensagemDevocao = document.getElementById("mensagemResumoDevocao");
-
-        try {
-          // O servidor já calcula a sequência, o rank e os números do mês.
-          const resposta = await fetch("/devocional/hoje");
+      fetch("/devocional/hoje")
+        .then(function (resposta) {
           if (!resposta.ok) {
             throw new Error("Falha ao buscar o resumo da devoção.");
           }
-          const resumoDevocao = await resposta.json();
+          return resposta.json();
+        })
+        .then(function (dados) {
+          const mesDoResumo = document.getElementById("mesResumoDevocao");
+          const mensagemDevocao = document.getElementById("mensagemResumoDevocao");
 
-          document.getElementById("sequenciaAtual").textContent = resumoDevocao.sequenciaAtual;
-          document.getElementById("devocoesNoMes").textContent = resumoDevocao.devocoesNoMes;
-          document.getElementById("diasFaltadosNoMes").textContent = resumoDevocao.diasFaltadosNoMes;
-          document.getElementById("maiorSequencia").textContent = resumoDevocao.maiorSequencia;
-          document.getElementById("rankDevocao").textContent = resumoDevocao.rank;
+          document.getElementById("sequenciaAtual").textContent = dados.sequenciaAtual;
+          document.getElementById("devocoesNoMes").textContent = dados.devocoesNoMes;
+          document.getElementById("diasFaltadosNoMes").textContent = dados.diasFaltadosNoMes;
+          document.getElementById("maiorSequencia").textContent = dados.maiorSequencia;
+          document.getElementById("rankDevocao").textContent = dados.rank;
 
-          const porcentagemDoMes = resumoDevocao.taxaConclusaoNoMes;
+          const porcentagemDoMes = dados.taxaConclusaoNoMes;
           document.getElementById("taxaConclusaoNoMes").textContent = porcentagemDoMes + "%";
           document.getElementById("barraConclusaoNoMes").style.width = porcentagemDoMes + "%";
           document.querySelector(".devocao-progress").setAttribute("aria-valuenow", porcentagemDoMes);
 
-          const dataDoResumo = new Date(resumoDevocao.data + "T00:00:00");
+          const dataDoResumo = new Date(dados.data + "T00:00:00");
           mesDoResumo.textContent = dataDoResumo.toLocaleDateString("pt-BR", {
             month: "long",
             year: "numeric"
           });
 
-          if (resumoDevocao.hojeFeito) {
+          if (dados.hojeFeito) {
             mensagemDevocao.textContent = "Sua devoção de hoje já foi concluída. Parabéns por manter sua jornada!";
           } else {
             mensagemDevocao.textContent = "Conclua a devoção de hoje para manter sua sequência.";
           }
-        } catch (erro) {
+        })
+        .catch(function (erro) {
           console.error("Erro no painel de devoção:", erro);
-          mesDoResumo.textContent = "Progresso indisponível";
-          mensagemDevocao.textContent = "Não foi possível carregar os dados da devoção.";
-        }
-      }
-
-      carregarPainelDevocao();
+          document.getElementById("mesResumoDevocao").textContent = "Progresso indisponível";
+          document.getElementById("mensagemResumoDevocao").textContent = "Não foi possível carregar os dados da devoção.";
+        });
     </script>
   </body>
 </html>
